@@ -29,7 +29,7 @@ Featuring a custom neon interface, dynamic vehicle artwork, cinematic startup an
 | :---: | :---: |
 | ![Company Statistics](images/Company%20Stats.PNG) | ![Vehicle Performance](images/Vehicle%20Performance.PNG) |
 | **Construction Management** | **Delivery Teleportation** |
-| ![Construction](images/Construction%20Management.PNG) | ![Delivery Teleportation](images/delivery.png) |
+| ![Construction](images/Construction%20Management.PNG) | ![Delivery Teleportation](images/delivery.PNG) |
 | **Property Statistics** | **Company Economics** |
 | ![Property](images/Property%20Stats.PNG) | ![Company](images/Company%20Payouts.PNG) |
 | **Player Economics** | **Multiplayer Compatibility** |
