@@ -1,0 +1,20 @@
+TOMMY'S CUSTOM MENU (TCM) — v2.0.0 Stable
+Credits and Terms of Service
+Copyright 2026 GetZucked. All rights reserved.
+
+CREDITS
+GetZucked — Creator & Lead Developer
+Girded_Loins — Lead QA & Development Contributor / Bug Finder
+Special shout-out and thank you to Girded_Loins for gameplay testing and feedback.
+Powered by UE4SS and Dear ImGui.
+
+TERMS OF SERVICE
+1. License. Subject to these terms, authorized recipients receive a limited, nonexclusive, nontransferable license to use TCM for personal gameplay and authorized testing. Ownership of TCM remains with its author; third-party components remain subject to their respective licenses.
+2. Authorized use. Use only where permitted by the game rules and server operator. Obtain consent before using features that affect other players. Do not use TCM to disrupt public sessions or circumvent access controls.
+3. Distribution and modification. Do not redistribute, sell, sublicense or modify proprietary TCM code without the author's explicit permission. This does not restrict rights granted by applicable third-party licenses or mandatory law.
+4. Compatibility. Back up saves before use. Instant Construction is supported only in single-player and locally player-hosted sessions. AI company payout multipliers are host-only and may require clearing active and preparing town policies.
+5. Warranty. TCM is provided AS IS and AS AVAILABLE, without warranties to the extent permitted by law, including fitness for a particular purpose and uninterrupted operation.
+6. Liability. To the extent permitted by law, the author is not liable for indirect or consequential damages, lost progress, corrupted saves or service interruptions arising from use. Nothing excludes liability or rights that cannot lawfully be excluded.
+7. Termination. Permission to use TCM may be revoked for material breach of these terms. Upon termination, stop using the proprietary software.
+8. Third-party affiliation. TCM is an independent modification and is not affiliated with or endorsed by the developers or publishers of Motor Town: Behind the Wheel. Applicable game and third-party license terms remain in effect.
+9. Acceptance. By installing or using TCM, you agree to these terms. If you do not agree, do not install or use it.
