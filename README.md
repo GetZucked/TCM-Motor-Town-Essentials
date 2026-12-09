@@ -1,78 +1,122 @@
-# Tommy's Custom Menu (TCM) - Motor Town Essentials
+# Tommy's Custom Menu — Motor Town Essentials
 
-**Version 2.0.0 | Created by GetZucked**
+![TCM Official Banner](images/Neon%20TCM%20Vehicle%20Lineup%20Banner.png)
 
-TCM is an independently developed modification for Motor Town: Behind The Wheel, designed to improve everyday gameplay, reduce repetitive tasks, and give players greater freedom.
+![Version](https://img.shields.io/badge/Version-2.0.0-9333EA?style=for-the-badge)
+![Platform](https://img.shields.io/badge/Platform-Windows-00BFFF?style=for-the-badge)
+![Price](https://img.shields.io/badge/Price-FREE-22C55E?style=for-the-badge)
+![Downloads](https://img.shields.io/github/downloads/GetZucked/TCM-Motor-Town-Essentials/total?style=for-the-badge&color=EC4899)
+
+[![Discord](https://img.shields.io/badge/Official_Discord-Join_Community-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/MJJ9Yveduk)
+
+---
+
+## About TCM
+
+Tommy's Custom Menu is an independently developed modification for Motor Town: Behind The Wheel, designed to improve everyday gameplay, reduce repetitive tasks, and give players more freedom.
+
+Featuring a custom neon interface, dynamic vehicle artwork, cinematic startup animation, and an extensive collection of gameplay utilities.
+
+**Completely free. No paywalls. No subscriptions.**
+
+---
+
+## Interface Showcase
+
+![Vehicle Controls](images/Vehicle%20controls%20with%20Semi.PNG)
+
+| Company Statistics | Vehicle Performance |
+| :---: | :---: |
+| ![Company Statistics](images/Company%20Stats.PNG) | ![Vehicle Performance](images/Vehicle%20Performance.PNG) |
+| **Construction Management** | **Delivery Teleportation** |
+| ![Construction](images/Construction%20Management.PNG) | ![Delivery](images/Delivery%20Teleportation.PNG) |
+| **Property Statistics** | **Company Economics** |
+| ![Property](images/Property%20Stats.PNG) | ![Company](images/Company%20Payouts.PNG) |
+| **Player Economics** | **Multiplayer Compatibility** |
+| ![Player](images/Player%20Payouts.PNG) | ![Multiplayer](images/Multiplayer%20Compatibility.PNG) |
+
+*Screenshots were captured using the developer build. The Dev tab is reserved for internal development and is not included in the public release.*
+
+---
 
 ## Main Features
 
-- **Player:** Super Jump, adjustable movement speed, payout multipliers, and waypoint teleportation.
-- **Property:** Property management, economics, statistics, and Instant Construction.
-- **Vehicle:** Engine tuning, fuel and battery management, vehicle protection, and appearance customization.
-- **Hauling & Towing:** Delivery Teleportation, trailer controls, and vehicle recovery tools.
-- **Company:** Automated fleet maintenance, refueling, payout adjustments, and financial statistics.
-- **World & Troll:** Environmental controls and fun gameplay effects.
-- **Interface:** Custom neon styling, cinematic startup animation, and dynamic vehicle artwork.
+| Category | Features |
+| --- | --- |
+| Player | Movement adjustments, Super Jump, waypoint teleportation and payout controls |
+| Vehicle | Engine tuning, fuel management, protection and appearance customization |
+| Property | Instant Construction, real estate management and statistics |
+| Hauling & Towing | Delivery Teleportation, trailer controls and recovery utilities |
+| Company | Automated fleet maintenance, refueling and financial statistics |
+| World & Troll | Environmental controls and gameplay effects |
+| Interface | Neon styling, cinematic startup and dynamic vehicle artwork |
 
-## Downloads
-
-This is the official GitHub repository for TCM. Release packages and version information are managed through the Releases section.
-
-Independent security reviews are currently pending.
-
-## Installation
-
-1. Close Motor Town.
-2. Once the installer is available, download and extract the official release archive.
-3. Run the installer and confirm your game directory.
-4. Launch Motor Town and press **F4** to open TCM.
-
-Existing installations can be updated without uninstalling previous versions.
+---
 
 ## Windows Security & Verification
 
-TCM uses an unsigned installer, which may trigger Microsoft Defender SmartScreen or Windows 11 Smart App Control warnings.
+TCM uses an unsigned installer, which may trigger Windows SmartScreen or Smart App Control warnings.
 
-Microsoft Defender and Malwarebytes scans reported no threats. The complete distribution archive received 0/63 VirusTotal detections. Individual scans reported four detections for the installer and two for the TCM DLL. These have been submitted for suspected false-positive review.
+Microsoft Defender and Malwarebytes scans reported no threats. VirusTotal reported 0/63 detections for the distribution archive, four for the installer and two for the TCM DLL.
+
+Independent suspected false-positive reviews remain pending.
 
 - [Installer VirusTotal Report](https://www.virustotal.com/gui/file/96afc3303549b140d25fa700afc28432a78afa1f664efcb25f7ac8bba2022bb4)
 - [TCM DLL VirusTotal Report](https://www.virustotal.com/gui/file/7a1dc8600bfeb8c09230988c87626dad517f063db9b94376fdcf5100e4eb3681)
 
-SHA-256 verification, security updates, and installation assistance are available in our official Discord's #installation-help channel.
+Installation assistance, SHA-256 verification and security review updates are available through our official Discord.
 
-## Requirements & Multiplayer
+---
 
-UE4SS is included with the installer.
+## Requirements & Compatibility
 
-TCM is primarily intended for single-player and player-hosted sessions. Certain features require host authority, and remote multiplayer functionality is limited.
+- Motor Town: Behind The Wheel
+- Windows
+- UE4SS — included with the installer
 
-Please respect server rules and obtain permission before using TCM in multiplayer.
+TCM is primarily intended for single-player and player-hosted sessions. Certain features require host authority. Remote multiplayer functionality is limited.
 
-## Official TCM Discord
+Always respect server rules and obtain permission before using TCM in multiplayer.
 
-[Join the Official TCM Community](https://discord.gg/MJJ9Yveduk)
+---
 
-Join for technical support, release announcements, bug reports, feature suggestions, and future updates.
+## Official Community
 
-## A Note From the Developer
+[![Discord](https://img.shields.io/badge/Join_the_TCM_Community-Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/MJJ9Yveduk)
 
-I'm a sole developer working on TCM in my spare time. Suggestions and constructive feedback are always welcome.
+Join our official Discord for:
 
-**TCM is free and will stay that way.** No paywalls, subscriptions, or premium features.
+- Installation assistance
+- Technical support
+- Bug reports
+- Feature suggestions
+- Release announcements
+- Development updates
 
-## Credits
+---
 
-- **Creator & Sole Developer:** GetZucked
-- **Lead QA & Development Contributor:** Girded_Loins
-- **Powered by:** UE4SS & Dear ImGui
-- **AI-assisted development and artwork:** OpenAI ChatGPT
+## Development & Credits
 
-A special thanks to everyone who has helped test and support this project.
+| Role | Contributor |
+| --- | --- |
+| Creator & Sole Developer | GetZucked |
+| Lead QA & Development Contributor | Girded_Loins |
+| Modding Framework | UE4SS |
+| User Interface Framework | Dear ImGui |
+| AI-assisted Development & Artwork | OpenAI ChatGPT |
+
+A special thanks to everyone who has helped test and support TCM throughout its development.
 
 ## Licensing
 
-Unauthorized redistribution, resale, and monetization of original TCM content are prohibited. Third-party components remain subject to their respective licenses.
+Unauthorized redistribution, resale and monetization of original TCM content are prohibited. Third-party components remain subject to their respective licenses.
 
 TCM is an independent community modification and is not affiliated with or endorsed by P3 Games.
+
+---
+
+**TCM — Motor Town Essentials**
+
+**Free now. Free forever.**
 
 © 2026 GetZucked — Tommy's Custom Menu
