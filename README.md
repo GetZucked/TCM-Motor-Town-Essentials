@@ -6,6 +6,7 @@
 ![Platform](https://img.shields.io/badge/Platform-Windows-00BFFF?style=for-the-badge)
 ![Price](https://img.shields.io/badge/Price-FREE-22C55E?style=for-the-badge)
 ![Downloads](https://img.shields.io/github/downloads/GetZucked/TCM-Motor-Town-Essentials/total?style=for-the-badge&color=EC4899)
+[![User Manual](https://img.shields.io/badge/Official-User_Manual-9333EA?style=for-the-badge&logo=readthedocs&logoColor=white)](https://getzucked.github.io/TCM-Motor-Town-Essentials/manual.html)
 
 [![Discord](https://img.shields.io/badge/Official_Discord-Join_Community-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/MJJ9Yveduk)
 
