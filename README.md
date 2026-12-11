@@ -18,7 +18,7 @@
 [![Website](https://img.shields.io/badge/Official-Website-06B6D4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://getzucked.github.io/TCM-Motor-Town-Essentials/)
 [![Discord](https://img.shields.io/badge/Join-Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/MJJ9Yveduk)
 [![Nexus Mods](https://img.shields.io/badge/Nexus-Mods-DA8E35?style=for-the-badge&logo=nexusmods&logoColor=white)](https://www.nexusmods.com/motortownbehindthewheel/mods/253)
-[![YouTube](https://img.shields.io/badge/YouTube-GetZucked-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@GetZucked1)
+[![YouTube](https://img.shields.io/badge/YouTube-GetZucked-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@GetZucked134)
 
 **Independent Development · Custom Tools · Community Driven**
 
