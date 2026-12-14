@@ -1,0 +1,98 @@
+# TCM — Official Development Roadmap
+
+**Tommy's Custom Menu · Motor Town: Behind the Wheel**
+
+**Less Grinding. More Playing.**  
+**Your Game. Your Rules.**
+
+Last updated: December 14, 2026
+
+This roadmap sets out the planned release order for TCM. Our focus is reliable gameplay customization, a polished interface, ease of installation, and meaningful quality-of-life improvements. TCM remains free, with no paywalls or subscriptions.
+
+## Release overview
+
+| Version | Release | Status |
+| --- | --- | --- |
+| v2.0.0 | First public release — 68 gameplay and management capabilities | Available |
+| v2.5.0 | Full Visual Convergence | Scope locked; awaiting stable Motor Town 0.7.21 and final validation |
+| v2.5.1 | Player Progression Update — 3 planned gameplay features | Scope locked; development begins after v2.5.0 release |
+| v2.6.0 | To be determined | Future milestone; scope not approved |
+
+## v2.0.0 — First public release
+
+**Status: Available**
+
+**68 distinct gameplay and management capabilities · 9 main tabs · 28 secondary navigation panels**
+
+The first public version of TCM introduced a unified suite of gameplay customization, vehicle tuning, hauling, company management and quality-of-life tools.
+
+### Public release feature inventory
+
+| Category | Count | Included capabilities |
+| --- | ---: | --- |
+| Player | 8 | Player Payouts (1–100×); Movement Speed; Player Gravity; Character Size; Ragdoll; Launch; Waypoint Teleportation; Return to Previous Location |
+| Property | 3 | Property Statistics; Free Properties; Instant Construction |
+| Vehicle | 19 | Fill Fuel / Battery; Unlimited Fuel; Unlimited Battery; Vehicle Protection; Repair Vehicle; Recover Vehicle; Flip Vehicle; Dirt Level / Clean Vehicle; Engine Power; RPM Limit; Engine Response; Turbo Torque; Tire Grip; Steering Angle; Brake Strength; Spring Stiffness; Spring Length; Compression Damping; Vehicle Size |
+| Hauling | 6 | Landing Gear Control; Delivery Teleportation; Big Haul; Trailer Braking; Trailer Spring Stiffness; Trailer Compression Damping |
+| Towing | 7 | Big Pull (winch force); Maximum Cable Length; Hydraulics Without Throttle; Hydraulic Strength; Hydraulic Speed; Remote Winch Retraction / Extension; Cut Selected Cables |
+| Company | 6 | Automatic Fleet Repair; Unlimited Fleet Fuel; Clean Company Fleet; Fleet Statistics; Recorded Fleet Financial History; Company Payouts (1–100×) |
+| World | 5 | Time of Day and Presets; Freeze Time; Time Speed; Weather Presets; Traffic Density |
+| Troll / Player Targeting | 14 | Player Information; Spectate Player; Network Diagnostics; Prop Transformation; Invisible Player; Big Head Mode; Clone Army; Human Beyblade; Moonwalk (experimental); Forced Dance; Vehicle Beyblade; Car Hydraulics; Slidey Mode; World Gravity |
+| **Total** | **68** | |
+
+Additional interface and distribution conveniences include F4 menu access, automatic session detection, optional status bar, menu control reset, and an automated installer with bundled UE4SS.
+
+**Counting method:** Reviewed the public R37.32 release interface. Each distinct gameplay adjustment, action or management capability is counted once; paired operations (such as winch retraction/extension and dirt adjustment/cleaning), repeated controls, presets, Apply/Restore buttons, interface settings and installer functionality are not counted separately. Experimental public controls are included and marked where applicable. This is a feature inventory, not an assertion of universal multiplayer compatibility or an independent runtime test of every control. Features depend on game version, session authority and permissions; Instant Construction is limited to single-player and player-hosted sessions, and world time, weather and traffic controls are intended for single-player.
+
+## v2.5.0 — Full Visual Convergence
+
+**Status: Development complete; release pending final stable-game compatibility validation.**
+
+**Release scope**
+
+- Compatibility updates for Motor Town 0.7.21, with final validation against the stable game build.
+- Redesigned interface with 30 dedicated feature illustrations and improved feature-specific visualizations.
+- Refined navigation, settings and persistent interface preferences.
+- Restored weather presets and improved time-of-day controls.
+- Context-sensitive vehicle controls and quality-of-life refinements.
+- Integrated official Discord access and manual Update Center.
+- Automated installer and in-place upgrade experience.
+
+The release has been prepared and tested against a public-test build of Motor Town 0.7.21. Final validation against the stable release is required before publication. No additional feature development is planned for this version.
+
+## v2.5.1 — Player Progression Update
+
+**Status: Planned; development has not started.**
+
+**Release scope**
+
+- Adjustable Player XP Multiplier.
+- Unlimited Stamina toggle.
+- Vehicle Level Requirement Override.
+
+Development will begin after v2.5.0 is released, using the stable Motor Town build. All three features will be investigated and tested before publication. Controls are intended to be optional and disabled by default, with normal gameplay preserved when disabled. Supported session types and limitations will be documented after testing. Vehicle Level Requirement Override is initially intended for single-player and authorized player-hosted sessions, subject to technical feasibility and validation. Individual skill editing is not part of this release commitment.
+
+**Earn Faster. Level Faster. Drive What You Want.**
+
+## v2.6.0 — To Be Determined
+
+**Status: Future milestone; feature scope awaiting approval.** No additional features or dates are committed.
+
+## Roadmap and release policy
+
+- Approved releases have a fixed feature scope and release order. New suggestions are evaluated for a later release rather than added to an active milestone.
+- Compatibility, stability, security and critical bug fixes may be handled separately when necessary. Any impact on the roadmap will be explained publicly.
+- Features are not advertised as available until released. Planned features remain subject to technical feasibility and successful testing; any necessary scope change will be documented rather than silently removed or substituted.
+- Release dates are not promised before the required game version and validation are complete.
+- Multiplayer support is feature-dependent and intended only for authorized sessions where permitted. Session limitations will be documented.
+- Future versions will be added to this roadmap only after their scope is approved. Community suggestions are welcome but are not automatic release commitments.
+
+## Official resources
+
+- [Visual development roadmap](https://getzucked.github.io/TCM-Motor-Town-Essentials/roadmap.html)
+- [Official website](https://getzucked.github.io/TCM-Motor-Town-Essentials/)
+- [Public releases](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases)
+- [User manual](https://getzucked.github.io/TCM-Motor-Town-Essentials/manual.html)
+- [Official Discord](https://discord.gg/MJJ9Yveduk)
+
+TCM is an independent community modification and is not affiliated with or endorsed by the game developer.
