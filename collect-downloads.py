@@ -1,6 +1,8 @@
 """TCM public download statistics. Standard library only; never logs API payloads."""
 import base64, copy, datetime as dt, json, os, re, urllib.request, urllib.error
 from pathlib import Path
+from html.parser import HTMLParser
+from urllib.robotparser import RobotFileParser
 from zoneinfo import ZoneInfo
 from urllib.parse import urlsplit
 
@@ -9,6 +11,8 @@ API = 'https://api.github.com/repos/' + REPO
 BRANCH = 'tcm-download-stats'
 DATA_PATH = 'downloads.json'
 ITCH_URL = 'https://getzucked134.itch.io/tcm-motor-town-essentials'
+MODDB_FILES = {'TCM_v2.0.0_Setup.exe': 'https://www.moddb.com/mods/tommys-custom-menu-motor-town-essentials/downloads/tcm-v200-official-public-release-installer'}
+MODDB_AGENT = 'TCM-download-stats/1.1'
 TZ = ZoneInfo('America/Chicago')
 KEYS = ('github', 'itch', 'moddb', 'nexus')
 ASSET = re.compile(r'tcm.*(?:installer|setup).*\.(?:exe|zip|7z)$', re.I)
@@ -65,6 +69,60 @@ def itch_count(token):
     if len(games)!=1 or not games[0].get('published'): raise ValueError('published TCM project not found')
     return count(games[0]['downloads_count'])
 
+class PageText(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts = []
+        self.hidden = 0
+    def handle_starttag(self, tag, attrs):
+        if tag in ('script','style','template'): self.hidden += 1
+    def handle_endtag(self, tag):
+        if tag in ('script','style','template') and self.hidden: self.hidden -= 1
+    def handle_data(self, data):
+        if not self.hidden: self.parts.append(data)
+
+def parse_moddb_count(html, filename):
+    parser = PageText(); parser.feed(html); parser.close()
+    text = ' '.join(' '.join(parser.parts).split())
+    # Require the named installer and the specific Downloads metadata field.
+    # Do not mistake today's count, views, or the site-wide totals for lifetime downloads.
+    field = re.search(r'\bFilename\s+' + re.escape(filename) + r'(?=\s|$)(.{0,1500}?)\bDownloads\s+([0-9][0-9,]*)\s*\(\s*([0-9][0-9,]*)\s+today\s*\)', text, re.I)
+    if not field: raise ValueError('ModDB installer download metadata unavailable')
+    def integer(s):
+        if not re.fullmatch(r'(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)', s): raise ValueError('invalid ModDB count')
+        return count(int(s.replace(',', '')))
+    total, today = integer(field.group(2)), integer(field.group(3))
+    if today > total: raise ValueError('inconsistent ModDB count')
+    return total
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+def moddb_read(url):
+    # Read public metadata only. No login, credentials, mirror clicks or bypasses.
+    if urlsplit(url).netloc != 'www.moddb.com' or urlsplit(url).scheme != 'https':
+        raise ValueError('unexpected ModDB URL')
+    req = urllib.request.Request(url, headers={'User-Agent':MODDB_AGENT, 'Accept':'text/html,text/plain'})
+    with urllib.request.build_opener(NoRedirect()).open(req, timeout=20) as resp:
+        raw = resp.read(2_000_001)
+        if len(raw)>2_000_000: raise ValueError('ModDB response too large')
+        return raw.decode(resp.headers.get_content_charset() or 'utf-8', errors='replace')
+
+def moddb_counts():
+    robots = RobotFileParser()
+    try: robots.parse(moddb_read('https://www.moddb.com/robots.txt').splitlines())
+    except urllib.error.HTTPError as e:
+        if e.code != 404: raise
+        robots.parse([])
+    if robots.crawl_delay(MODDB_AGENT) and len(MODDB_FILES)>1:
+        raise ValueError('ModDB crawl delay requires separate scheduling')
+    totals = {}
+    for filename, url in MODDB_FILES.items():
+        if not robots.can_fetch(MODDB_AGENT,url): raise ValueError('ModDB robots.txt disallows metadata collection')
+        totals[filename] = parse_moddb_count(moddb_read(url),filename)
+    return sum(totals.values())
+
 def mark(data,key,value,now,status):
     data['platforms'][key]={'count':count(value),'status':status,'updated_at':stamp(now)}
 
@@ -84,7 +142,10 @@ def update(previous,now,gh_token,itch_token,manual):
     try: mark(data,'itch',itch_count(itch_token),now,'automatic')
     except Exception as e:
         print('itch.io collection failed:',type(e).__name__); fail(data,'itch')
-    for key in ('moddb','nexus'):
+    try: mark(data,'moddb',moddb_counts(),now,'automatic')
+    except Exception as e:
+        print('ModDB collection failed:',type(e).__name__, str(e)[:200]); fail(data,'moddb')
+    for key in ('nexus',):
         value=manual.get(key,'').strip()
         if value:
             if not re.fullmatch(r'[0-9]{1,12}',value): raise ValueError('Manual count must be a nonnegative integer')
@@ -112,12 +173,13 @@ def main():
     except urllib.error.HTTPError as e:
         if e.code!=404: raise
         previous=json.loads(Path('downloads.json').read_text(encoding='utf-8'))
-    data=update(previous,dt.datetime.now(dt.timezone.utc),token,os.environ.get('ITCH_API_KEY',''),{'moddb':os.environ.get('MODDB_TOTAL',''),'nexus':os.environ.get('NEXUS_TOTAL','')})
+    data=update(previous,dt.datetime.now(dt.timezone.utc),token,os.environ.get('ITCH_API_KEY',''),{'nexus':os.environ.get('NEXUS_TOTAL','')})
     payload={'message':'Update TCM download statistics','branch':BRANCH,'content':base64.b64encode((json.dumps(data,indent=2)+'\n').encode()).decode()}
     if sha: payload['sha']=sha
     request(f'{API}/contents/{DATA_PATH}',token,'PUT',payload)
+    print('Platform counts:', ', '.join(f"{k}={data['platforms'][k]['count']} ({data['platforms'][k]['status']})" for k in KEYS))
     print('Published aggregate:',data['total'], '| sources:', ', '.join(data['included']))
-    if any(data['platforms'][k]['status'] in ('stale','unavailable') for k in ('github','itch')):
-        print('::warning::One or more automatic sources failed. Last known counts retained; check API key and project URL.')
+    if any(data['platforms'][k]['status'] in ('stale','unavailable') for k in ('github','itch','moddb')):
+        print('::warning::One or more automatic sources failed. Last known counts retained; check source access and project URL.')
 
 if __name__=='__main__': main()
