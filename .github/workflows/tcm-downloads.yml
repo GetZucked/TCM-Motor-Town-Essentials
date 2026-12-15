@@ -4,10 +4,6 @@ on:
     - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
     inputs:
-      moddb_total:
-        description: 'Approved ModDB lifetime downloads (blank keeps previous; enter 0 to set zero)'
-        required: false
-        type: string
       nexus_total:
         description: 'Approved Nexus lifetime total downloads (blank keeps previous)'
         required: false
@@ -30,6 +26,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           ITCH_API_KEY: ${{ secrets.ITCH_API_KEY }}
-          MODDB_TOTAL: ${{ inputs.moddb_total }}
           NEXUS_TOTAL: ${{ inputs.nexus_total }}
         run: python3 collect-downloads.py
