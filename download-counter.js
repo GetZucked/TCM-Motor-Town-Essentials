@@ -22,6 +22,27 @@ function render(d,offline=false){
  $('stats-note').textContent=(included.length<4?'Partial total · unconnected or pending sources excluded. ':'')+'Platform-reported downloads, not unique players or verified installations. Manual counts may lag; corrections can lower totals.';
  last=d;try{localStorage.setItem('tcm-download-counter-v1',JSON.stringify(d));}catch{}
 }
-async function load(){if(busy)return;busy=true;try{let d;try{const r=await fetch(url+'?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error();d=checked(await r.json());render(d);}catch{if(last){render(last,true);return;}try{const c=checked(JSON.parse(localStorage.getItem('tcm-download-counter-v1')));render(c,true);return;}catch{}const r=await fetch('downloads.json',{cache:'no-store'});if(!r.ok)throw Error();render(checked(await r.json()),true);}}catch{$('stats-note').textContent='Download statistics temporarily unavailable.';}finally{busy=false;}}
+// Compare publication timestamps, not download counts: legitimate corrections may reduce totals.
+const api='https://api.github.com/repos/GetZucked/TCM-Motor-Town-Essentials/contents/downloads.json?ref=tcm-download-stats';
+const stamp=d=>{const t=Date.parse(d?.collected_at);return Number.isFinite(t)?t:0;};
+async function fetchStats(endpoint,fromApi=false){
+ const r=await fetch(endpoint,{cache:'no-store',signal:AbortSignal.timeout(12000)});
+ if(!r.ok)throw Error('Statistics request failed');
+ let d=await r.json();
+ if(fromApi){if(d.encoding!=='base64'||typeof d.content!=='string')throw Error('Invalid contents response');d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(d.content.replace(/\s/g,'')),c=>c.charCodeAt(0))));}
+ return checked(d);
+}
+async function load(){
+ if(busy)return;busy=true;
+ try{
+  let cached=last;
+  try{const c=checked(JSON.parse(localStorage.getItem('tcm-download-counter-v1')));if(!cached||stamp(c)>stamp(cached))cached=c;}catch{}
+  const results=await Promise.allSettled([fetchStats(url+'?t='+Date.now()),fetchStats(api+'&t='+Date.now(),true)]);
+  const live=results.filter(r=>r.status==='fulfilled').map(r=>r.value).sort((a,b)=>stamp(b)-stamp(a))[0];
+  if(live&&(!cached||stamp(live)>=stamp(cached))){render(live);return;}
+  if(cached){render(cached,true);return;}
+  render(await fetchStats('downloads.json?t='+Date.now()),true);
+ }catch{$('stats-note').textContent='Download statistics temporarily unavailable.';}finally{busy=false;}
+}
 $('tcm-refresh').addEventListener('click',load);load();setInterval(load,5*60*1000);
 })();
