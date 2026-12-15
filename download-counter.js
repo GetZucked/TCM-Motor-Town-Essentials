@@ -1,0 +1,27 @@
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id), keys=['github','itch','moddb','nexus'];
+const url='https://raw.githubusercontent.com/GetZucked/TCM-Motor-Town-Essentials/tcm-download-stats/downloads.json';
+const fmt=n=>Number(n).toLocaleString('en-US');
+const valid=n=>Number.isSafeInteger(n)&&n>=0;
+const dateKey=d=>{const parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d).map(x=>[x.type,x.value]));return `${parts.year}-${parts.month}-${parts.day}`;};
+let last=null, busy=false, frame=0;
+function animate(n){cancelAnimationFrame(frame);const el=$('downloads');let start=Number(el.textContent.replace(/,/g,''));if(!valid(start))start=0;const format=x=>String(x).padStart(6,'0').replace(/\B(?=(\d{3})+(?!\d))/g,',');if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=format(n);return;}const t=performance.now();function draw(now){const p=Math.min(1,(now-t)/850);el.textContent=format(Math.round(start+(n-start)*(1-Math.pow(1-p,3))));if(p<1)frame=requestAnimationFrame(draw);}frame=requestAnimationFrame(draw);}
+function checked(d){if(!d||!d.platforms||!keys.every(k=>d.platforms[k]&&(d.platforms[k].count===null||valid(d.platforms[k].count))))throw Error('Invalid data');return d;}
+function render(d,offline=false){
+ const included=keys.filter(k=>valid(d.platforms[k].count));const total=included.reduce((s,k)=>s+d.platforms[k].count,0);animate(total);if(d.version)$('version').textContent=d.version;
+ for(const k of keys){const s=d.platforms[k];$('tcm-'+k).textContent=valid(s.count)?fmt(s.count):'—';const age=s.updated_at?new Date(s.updated_at):null;let status=({automatic:'Automatic',manual:'Manual',pending:'Pending approval',reported:'Last reported',stale:'Last known · stale',unavailable:'Not connected'})[s.status]||'Unknown';if(s.status==='automatic'&&age&&Date.now()-age.getTime()>90*60000)status='Last known · delayed';if(s.status==='manual'&&age)status+=' · '+age.toLocaleDateString('en-US',{timeZone:'America/Chicago',month:'short',day:'numeric'});$('tcm-'+k+'-status').textContent=status;}
+ const goals=[25,50,100,250,500,1000,2500,5000,10000,25000,50000,100000];const goal=goals.find(g=>g>total)||Math.ceil((total+1)/100000)*100000;$('tcm-goal').textContent=fmt(goal)+' downloads';$('tcm-bar').style.width=Math.min(100,total/goal*100)+'%';$('tcm-remaining').textContent=fmt(goal-total)+' until next milestone';
+ const same=r=>r&&Array.isArray(r.included)&&r.included.join(',')===included.join(',')&&r.complete;
+ const history=Object.entries(d.history||{}).sort((a,b)=>a[0].localeCompare(b[0]));const current=d.collected_at?new Date(d.collected_at):null;const today=current?dateKey(current):null;const before=days=>{if(!today)return null;const date=new Date(today+'T12:00:00Z');date.setUTCDate(date.getUTCDate()-days);const target=date.toISOString().slice(0,10);return d.history?.[target];};
+ const usable=!offline&&included.length>0&&included.every(k=>d.platforms[k].status!=='stale')&&current&&Date.now()-current.getTime()<90*60000;
+ function change(id,days){const b=before(days);const n=usable&&same(b)?total-b.total:null;$(id).textContent=n===null?'—':(n>=0?'+':'')+fmt(n);}
+ change('tcm-today',1);change('tcm-week',7);
+ const points=history.filter(([,r])=>same(r)&&valid(r.total)).slice(-30);const svg=$('tcm-chart');svg.replaceChildren();if(points.length>=2){const vals=points.map(([,r])=>r.total), min=Math.min(...vals),max=Math.max(...vals),range=Math.max(1,max-min);const coords=vals.map((v,i)=>[10+i*580/(vals.length-1),85-(v-min)*70/range]);const line=document.createElementNS('http://www.w3.org/2000/svg','polyline');line.setAttribute('points',coords.map(p=>p.join(',')).join(' '));line.setAttribute('fill','none');line.setAttribute('stroke','#b98bff');line.setAttribute('stroke-width','3');line.setAttribute('vector-effect','non-scaling-stroke');svg.append(line);svg.hidden=false;$('tcm-history-note').textContent=points[0][0]+' → '+points.at(-1)[0]+' · '+fmt(vals[0])+' → '+fmt(vals.at(-1))+' downloads';}else{svg.hidden=true;$('tcm-history-note').textContent='History begins with the first successful collection. Daily and 7-day changes appear when comparable baselines exist.';}
+ $('tcm-updated').textContent=current?'Last collection: '+current.toLocaleString('en-US',{timeZone:'America/Chicago',timeZoneName:'short'})+(offline?' · cached':''):'Initial reported count · automatic collection not yet available';
+ $('stats-note').textContent=(included.length<4?'Partial total · unconnected or pending sources excluded. ':'')+'Platform-reported downloads, not unique players or verified installations. Manual counts may lag; corrections can lower totals.';
+ last=d;try{localStorage.setItem('tcm-download-counter-v1',JSON.stringify(d));}catch{}
+}
+async function load(){if(busy)return;busy=true;try{let d;try{const r=await fetch(url+'?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error();d=checked(await r.json());render(d);}catch{if(last){render(last,true);return;}try{const c=checked(JSON.parse(localStorage.getItem('tcm-download-counter-v1')));render(c,true);return;}catch{}const r=await fetch('downloads.json',{cache:'no-store'});if(!r.ok)throw Error();render(checked(await r.json()),true);}}catch{$('stats-note').textContent='Download statistics temporarily unavailable.';}finally{busy=false;}}
+$('tcm-refresh').addEventListener('click',load);load();setInterval(load,5*60*1000);
+})();

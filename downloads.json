@@ -1,0 +1,14 @@
+{
+  "version": "v2.0.0",
+  "total": 11,
+  "included": ["github"],
+  "collected_at": null,
+  "platforms": {
+    "github": {"count": 11, "status": "reported", "updated_at": "2026-12-15T03:44:00Z"},
+    "itch": {"count": null, "status": "unavailable", "updated_at": null},
+    "moddb": {"count": null, "status": "pending", "updated_at": null},
+    "nexus": {"count": null, "status": "pending", "updated_at": null}
+  },
+  "github_assets": {},
+  "history": {}
+}
