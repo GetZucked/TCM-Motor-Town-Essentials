@@ -5,17 +5,17 @@
     "github",
     "itch"
   ],
-  "collected_at": "2026-12-15T12:31:39Z",
+  "collected_at": "2026-12-15T14:26:32Z",
   "platforms": {
     "github": {
       "count": 13,
       "status": "automatic",
-      "updated_at": "2026-12-15T12:31:39Z"
+      "updated_at": "2026-12-15T14:26:32Z"
     },
     "itch": {
       "count": 0,
       "status": "automatic",
-      "updated_at": "2026-12-15T12:31:39Z"
+      "updated_at": "2026-12-15T14:26:32Z"
     },
     "moddb": {
       "count": null,
