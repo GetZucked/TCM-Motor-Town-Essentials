@@ -1,0 +1,35 @@
+name: TCM download statistics
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+    inputs:
+      moddb_total:
+        description: 'Approved ModDB lifetime downloads (blank keeps previous; enter 0 to set zero)'
+        required: false
+        type: string
+      nexus_total:
+        description: 'Approved Nexus lifetime total downloads (blank keeps previous)'
+        required: false
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: tcm-download-statistics
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Collect and publish public totals
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ITCH_API_KEY: ${{ secrets.ITCH_API_KEY }}
+          MODDB_TOTAL: ${{ inputs.moddb_total }}
+          NEXUS_TOTAL: ${{ inputs.nexus_total }}
+        run: python3 collect-downloads.py
