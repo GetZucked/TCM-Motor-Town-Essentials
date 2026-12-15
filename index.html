@@ -57,12 +57,23 @@
 
 /* Official Facebook community link */
 .facebook-btn{display:inline-flex;align-items:center;gap:9px;border-color:#315e9f}.facebook-btn:hover{border-color:#4595ff;box-shadow:0 0 18px #1877f233}.facebook-btn svg{flex-shrink:0}
+
+/* Direct installer download — compact header action */
+.nav .wrap{max-width:1320px;gap:12px}
+.nav .brand{white-space:nowrap;flex-shrink:0}
+.nav .navlinks{align-items:center;gap:clamp(10px,1.1vw,18px)}
+.nav .navlinks>a{white-space:nowrap}
+.nav .navlinks .header-download{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 12px;border:1px solid #7954a8;border-radius:8px;background:#211731;color:#e0caff;font-weight:700;line-height:1.35;transition:background .18s,border-color .18s,color .18s}
+.nav .navlinks .header-download svg{width:15px;height:15px;flex-shrink:0}
+.nav .navlinks .header-download:hover{background:#34234c;border-color:#b98bff;color:#fff;text-decoration:none}
+@media(min-width:781px){.nav .navlinks{justify-content:flex-end;flex:1;min-width:0}}
+@media(max-width:780px){.nav .wrap{justify-content:center}.nav .navlinks{justify-content:center;gap:10px}}
 </style>
 <link rel="stylesheet" href="download-counter.css"/>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav"><div class="wrap"><a class="brand" href="#top"><span class="mark">TCM</span><span>Motor Town Essentials</span></a><nav aria-label="Main navigation" class="navlinks"><a class="upcoming-link" href="#upcoming">Coming Soon</a><a href="roadmap.html" style="color:#c49aff;font-weight:700">Roadmap</a><a href="#trailer">Videos</a><a href="#features">Features</a><a href="#showcase">Showcase</a><a href="#guides">Guides</a><a href="manual.html">User Manual</a><a href="#verification">Verification</a><a href="#community">Community</a><a href="#feedback">Feedback</a></nav></div></header>
+<header class="nav"><div class="wrap"><a class="brand" href="#top"><span class="mark">TCM</span><span>Motor Town Essentials</span></a><nav aria-label="Main navigation" class="navlinks"><a class="upcoming-link" href="#upcoming">Coming Soon</a><a href="roadmap.html" style="color:#c49aff;font-weight:700">Roadmap</a><a href="#trailer">Videos</a><a href="#features">Features</a><a href="#showcase">Showcase</a><a href="#guides">Guides</a><a href="manual.html">User Manual</a><a href="#verification">Verification</a><a href="#community">Community</a><a href="#feedback">Feedback</a><a class="header-download" href="https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/download/v2.0.0/TCM_v2.0.0_Setup.exe" aria-label="Download TCM v2.0.0 Windows installer" title="Download TCM v2.0.0 for Windows"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download</a></nav></div></header>
 <main class="wrap" id="main">
 <section class="hero" id="top">
 <div class="banner"><img alt="TCM Motor Town Essentials official neon vehicle lineup banner" fetchpriority="high" src="images/Neon%20TCM%20Vehicle%20Lineup%20Banner.png"/></div>
