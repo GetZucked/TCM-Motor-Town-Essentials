@@ -6,22 +6,22 @@
     "itch",
     "moddb"
   ],
-  "collected_at": "2026-12-16T05:15:26Z",
+  "collected_at": "2026-12-16T05:57:37Z",
   "platforms": {
     "github": {
       "count": 17,
       "status": "automatic",
-      "updated_at": "2026-12-16T05:15:26Z"
+      "updated_at": "2026-12-16T05:57:37Z"
     },
     "itch": {
       "count": 0,
       "status": "automatic",
-      "updated_at": "2026-12-16T05:15:26Z"
+      "updated_at": "2026-12-16T05:57:37Z"
     },
     "moddb": {
       "count": 2,
       "status": "automatic",
-      "updated_at": "2026-12-16T05:15:26Z"
+      "updated_at": "2026-12-16T05:57:37Z"
     },
     "nexus": {
       "count": null,
