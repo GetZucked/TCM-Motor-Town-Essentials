@@ -1,0 +1,34 @@
+name: TCM Discord download tracker
+on:
+  workflow_run:
+    workflows: ['TCM download statistics']
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      initialize:
+        description: 'Create the dashboard once (only when no message ID is configured)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: tcm-discord-download-tracker
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref_name == github.event.repository.default_branch) ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == github.event.repository.default_branch && github.event.workflow_run.head_repository.full_name == github.repository && (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'workflow_dispatch'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Update Discord dashboard
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_MESSAGE_ID: ${{ vars.DISCORD_MESSAGE_ID }}
+          INITIALIZE: ${{ github.event_name == 'workflow_dispatch' && inputs.initialize && 'true' || 'false' }}
+        run: python3 discord-download-tracker.py
