@@ -1,5 +1,5 @@
 """TCM public download statistics. Standard library only; never logs API payloads."""
-import base64, copy, datetime as dt, json, os, re, urllib.request, urllib.error
+import base64, copy, datetime as dt, json, os, re, time, urllib.request, urllib.error
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.robotparser import RobotFileParser
@@ -11,7 +11,11 @@ API = 'https://api.github.com/repos/' + REPO
 BRANCH = 'tcm-download-stats'
 DATA_PATH = 'downloads.json'
 ITCH_URL = 'https://getzucked134.itch.io/tcm-motor-town-essentials'
-MODDB_FILES = {'TCM_v2.0.0_Setup.exe': 'https://www.moddb.com/mods/tommys-custom-menu-motor-town-essentials/downloads/tcm-v200-official-public-release-installer'}
+MODDB_FILES = {
+    'TCM_v2.0.0_Setup.exe': 'https://www.moddb.com/mods/tommys-custom-menu-motor-town-essentials/downloads/tcm-v200-official-public-release-installer',
+    'TCM_v2.0.1_Setup.exe': 'https://www.moddb.com/mods/tommys-custom-menu-motor-town-essentials/downloads/tcm-v2-0-1-setup',
+}
+MODDB_LEGACY_FILE = 'TCM_v2.0.0_Setup.exe'
 MODDB_AGENT = 'TCM-download-stats/1.1'
 TZ = ZoneInfo('America/Chicago')
 KEYS = ('github', 'itch', 'moddb', 'nexus')
@@ -86,12 +90,13 @@ def parse_moddb_count(html, filename):
     text = ' '.join(' '.join(parser.parts).split())
     # Require the named installer and the specific Downloads metadata field.
     # Do not mistake today's count, views, or the site-wide totals for lifetime downloads.
-    field = re.search(r'\bFilename\s+' + re.escape(filename) + r'(?=\s|$)(.{0,1500}?)\bDownloads\s+([0-9][0-9,]*)\s*\(\s*([0-9][0-9,]*)\s+today\s*\)', text, re.I)
+    field = re.search(r'\bFilename\s+' + re.escape(filename) + r'(?=\s|$)(.{0,1500}?)\bDownloads\s+([0-9][0-9,]*)(?:\s*\(\s*([0-9][0-9,]*)\s+today\s*\)|(?=\s+(?:MD5 Hash|Embed Button|Embed Widget|Description)\b))', text, re.I)
     if not field: raise ValueError('ModDB installer download metadata unavailable')
     def integer(s):
         if not re.fullmatch(r'(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)', s): raise ValueError('invalid ModDB count')
         return count(int(s.replace(',', '')))
-    total, today = integer(field.group(2)), integer(field.group(3))
+    total = integer(field.group(2))
+    today = integer(field.group(3)) if field.group(3) is not None else 0
     if today > total: raise ValueError('inconsistent ModDB count')
     return total
 
@@ -109,19 +114,50 @@ def moddb_read(url):
         if len(raw)>2_000_000: raise ValueError('ModDB response too large')
         return raw.decode(resp.headers.get_content_charset() or 'utf-8', errors='replace')
 
-def moddb_counts():
+def moddb_counts(previous, now):
+    # The v2.0.0 collector stored only the platform total, and tracked one file.
+    # Migrate that real last-known count once; never assume the new file has zero downloads.
+    files = copy.deepcopy(previous.get('moddb_files') or {})
+    legacy = previous['platforms']['moddb']
+    if not files and legacy.get('count') is not None:
+        files[MODDB_LEGACY_FILE] = {
+            'count': count(legacy['count']), 'status': 'stale',
+            'updated_at': legacy.get('updated_at'),
+        }
+    for filename in MODDB_FILES:
+        files.setdefault(filename, {'count': None, 'status': 'unavailable', 'updated_at': None})
+    def stale(filename):
+        record = files[filename]
+        record['status'] = 'stale' if record['count'] is not None else 'unavailable'
     robots = RobotFileParser()
-    try: robots.parse(moddb_read('https://www.moddb.com/robots.txt').splitlines())
-    except urllib.error.HTTPError as e:
-        if e.code != 404: raise
-        robots.parse([])
-    if robots.crawl_delay(MODDB_AGENT) and len(MODDB_FILES)>1:
-        raise ValueError('ModDB crawl delay requires separate scheduling')
-    totals = {}
-    for filename, url in MODDB_FILES.items():
-        if not robots.can_fetch(MODDB_AGENT,url): raise ValueError('ModDB robots.txt disallows metadata collection')
-        totals[filename] = parse_moddb_count(moddb_read(url),filename)
-    return sum(totals.values())
+    try:
+        try: robots.parse(moddb_read('https://www.moddb.com/robots.txt').splitlines())
+        except urllib.error.HTTPError as e:
+            if e.code != 404: raise
+            robots.parse([])
+        delay = float(robots.crawl_delay(MODDB_AGENT) or 0)
+        rate = robots.request_rate(MODDB_AGENT)
+        if rate and rate.requests > 0: delay = max(delay, rate.seconds / rate.requests)
+        if delay > 60:
+            raise ValueError('ModDB crawl delay exceeds safe workflow budget')
+    except Exception as e:
+        print('ModDB access check failed:', type(e).__name__)
+        for filename in MODDB_FILES: stale(filename)
+        return files
+    for i, (filename, url) in enumerate(MODDB_FILES.items()):
+        try:
+            if not robots.can_fetch(MODDB_AGENT,url):
+                raise ValueError('ModDB robots.txt disallows metadata collection')
+            if delay or i: time.sleep(max(delay, 1 if i else 0))
+            files[filename] = {'count':parse_moddb_count(moddb_read(url),filename),
+                               'status':'automatic','updated_at':stamp(now)}
+        except Exception as e:
+            print('ModDB collection failed for', filename, ':', type(e).__name__)
+            stale(filename)
+    # Retain any previously observed listings, even if later removed from the configured list.
+    for filename in files.keys() - MODDB_FILES.keys(): stale(filename)
+    return files
+
 
 def mark(data,key,value,now,status):
     data['platforms'][key]={'count':count(value),'status':status,'updated_at':stamp(now)}
@@ -142,9 +178,21 @@ def update(previous,now,gh_token,itch_token,manual):
     try: mark(data,'itch',itch_count(itch_token),now,'automatic')
     except Exception as e:
         print('itch.io collection failed:',type(e).__name__); fail(data,'itch')
-    try: mark(data,'moddb',moddb_counts(),now,'automatic')
+    try:
+        files = moddb_counts(data,now)
+        data['moddb_files'] = files
+        known = [count(record['count']) for record in files.values() if record['count'] is not None]
+        if known and all(record['status']=='automatic' for record in files.values()):
+            mark(data,'moddb',sum(known),now,'automatic')
+        elif known:
+            # Publish successful per-file increments while retaining any last-known counts.
+            # Do not claim the aggregate is fresh or complete until all listings report.
+            data['platforms']['moddb']['count'] = sum(known)
+            data['platforms']['moddb']['status'] = 'stale'
+        else:
+            fail(data,'moddb')
     except Exception as e:
-        print('ModDB collection failed:',type(e).__name__, str(e)[:200]); fail(data,'moddb')
+        print('ModDB collection failed:',type(e).__name__); fail(data,'moddb')
     for key in ('nexus',):
         value=manual.get(key,'').strip()
         if value:

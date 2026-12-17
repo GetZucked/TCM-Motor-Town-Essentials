@@ -5,7 +5,7 @@
 **Less Grinding. More Playing.**  
 **Your Game. Your Rules.**
 
-Last updated: December 14, 2026
+Last updated: December 17, 2026
 
 This roadmap sets out the planned release order for TCM. Our focus is reliable gameplay customization, a polished interface, ease of installation, and meaningful quality-of-life improvements. TCM remains free, with no paywalls or subscriptions.
 
@@ -13,14 +13,15 @@ This roadmap sets out the planned release order for TCM. Our focus is reliable g
 
 | Version | Release | Status |
 | --- | --- | --- |
-| v2.0.0 | First public release — 68 gameplay and management capabilities | Available |
+| v2.0.0 | First public release — 68 gameplay and management capabilities | Previous release |
+| v2.0.1 | Instant Construction Hotfix | Released — current public version |
 | v2.5.0 | Full Visual Convergence | Scope locked; awaiting stable Motor Town 0.7.21 and final validation |
 | v2.5.1 | Player Progression Update — 3 planned gameplay features | Scope locked; development begins after v2.5.0 release |
 | v2.6.0 | To be determined | Future milestone; scope not approved |
 
 ## v2.0.0 — First public release
 
-**Status: Available**
+**Status: Previous public release; superseded by v2.0.1.**
 
 **68 distinct gameplay and management capabilities · 9 main tabs · 28 secondary navigation panels**
 
@@ -43,6 +44,17 @@ The first public version of TCM introduced a unified suite of gameplay customiza
 Additional interface and distribution conveniences include F4 menu access, automatic session detection, optional status bar, menu control reset, and an automated installer with bundled UE4SS.
 
 **Counting method:** Reviewed the public R37.32 release interface. Each distinct gameplay adjustment, action or management capability is counted once; paired operations (such as winch retraction/extension and dirt adjustment/cleaning), repeated controls, presets, Apply/Restore buttons, interface settings and installer functionality are not counted separately. Experimental public controls are included and marked where applicable. This is a feature inventory, not an assertion of universal multiplayer compatibility or an independent runtime test of every control. Features depend on game version, session authority and permissions; Instant Construction is limited to single-player and player-hosted sessions, and world time, weather and traffic controls are intended for single-player.
+
+## v2.0.1 — Instant Construction Hotfix
+
+**Status: Released — current public version (December 17, 2026).**
+
+- Resolved the reported native compatibility issue affecting Instant Construction on Motor Town v0.7.20 Stable.
+- Player-hosted construction and save persistence verified by the developer.
+- Existing safety checks and all 68 features retained.
+- No changes to the locked v2.5.0 or v2.5.1 scope.
+
+[View release](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/tag/v2.0.1)
 
 ## v2.5.0 — Full Visual Convergence
 

@@ -6,7 +6,7 @@
 ### M O T O R　T O W N　E S S E N T I A L S
 
 <a href="https://getzucked.github.io/TCM-Motor-Town-Essentials/">
-  <img src="https://raw.githubusercontent.com/GetZucked/TCM-Motor-Town-Essentials/main/images/Neon%20TCM%20Vehicle%20Lineup%20Banner.png" alt="Tommy's Custom Menu" width="100%">
+  <img src="https://raw.githubusercontent.com/GetZucked/TCM-Motor-Town-Essentials/main/images/Neon%20TCM%20Vehicle%20Lineup%20Banner%20v2.0.1.png" alt="Tommy's Custom Menu" width="100%">
 </a>
 
 ### YOUR GAME. YOUR RULES.
@@ -116,6 +116,10 @@ For detailed functionality, instructions and compatibility information, visit th
 
 ## Downloads & Installation
 
+**Current public release: [v2.0.1 — Instant Construction Hotfix](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/tag/v2.0.1)**
+
+The hotfix resolves the reported native compatibility issue on Motor Town v0.7.20 Stable. All 68 existing capabilities are retained. Player-hosted construction and save persistence have been verified by the developer.
+
 <div align="center">
 
 [![Download](https://img.shields.io/badge/Download-Latest_Release-06B6D4?style=for-the-badge&logo=github&logoColor=white)](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/latest)
@@ -151,6 +155,12 @@ Security reports, file integrity information and independent review updates are 
 - [Official Security & Verification Information](https://getzucked.github.io/TCM-Motor-Town-Essentials/#verification)
 - [v2.0.0 Installer VirusTotal Report](https://www.virustotal.com/gui/file/96afc3303549b140d25fa700afc28432a78afa1f664efcb25f7ac8bba2022bb4)
 - [v2.0.0 DLL VirusTotal Report](https://www.virustotal.com/gui/file/7a1dc8600bfeb8c09230988c87626dad517f063db9b94376fdcf5100e4eb3681)
+
+### Current v2.0.1 Installer SHA-256
+
+    84d35d5e7513cc7df29f8c437d8c0a6e596540a031e62b06a9b0019ffa6e4486
+
+This checksum applies to `TCM_v2.0.1_Setup.exe`. The developer reports a Malwarebytes scan with no threats detected. The VirusTotal reports above apply to v2.0.0 only.
 
 ### Original v2.0.0 Installer SHA-256
 
