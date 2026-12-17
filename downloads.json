@@ -1,27 +1,27 @@
 {
   "version": "v2.0.0",
-  "total": 23,
+  "total": 25,
   "included": [
     "github",
     "itch",
     "moddb"
   ],
-  "collected_at": "2026-12-17T07:58:26Z",
+  "collected_at": "2026-12-17T08:51:39Z",
   "platforms": {
     "github": {
       "count": 21,
       "status": "automatic",
-      "updated_at": "2026-12-17T07:58:26Z"
+      "updated_at": "2026-12-17T08:51:39Z"
     },
     "itch": {
       "count": 0,
       "status": "automatic",
-      "updated_at": "2026-12-17T07:58:26Z"
+      "updated_at": "2026-12-17T08:51:39Z"
     },
     "moddb": {
-      "count": 2,
+      "count": 4,
       "status": "automatic",
-      "updated_at": "2026-12-17T07:58:26Z"
+      "updated_at": "2026-12-17T08:51:39Z"
     },
     "nexus": {
       "count": null,
@@ -67,7 +67,7 @@
       "complete": true
     },
     "2026-12-17": {
-      "total": 23,
+      "total": 25,
       "included": [
         "github",
         "itch",
@@ -76,7 +76,7 @@
       "counts": {
         "github": 21,
         "itch": 0,
-        "moddb": 2,
+        "moddb": 4,
         "nexus": null
       },
       "complete": true
