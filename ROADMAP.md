@@ -15,7 +15,7 @@ This roadmap sets out the planned release order for TCM. Our focus is reliable g
 | --- | --- | --- |
 | v2.0.0 | First public release — 68 gameplay and management capabilities | Previous release |
 | v2.0.1 | Instant Construction Hotfix | Released — current public version |
-| v2.5.0 | Full Visual Convergence | Scope locked; awaiting stable Motor Town 0.7.21 and final validation |
+| v2.5.0 | Full Visual Convergence | Ongoing development — feature scope locked; compatibility, performance and installer validation |
 | v2.5.1 | Player Progression Update — 3 planned gameplay features | Scope locked; development begins after v2.5.0 release |
 | v2.6.0 | To be determined | Future milestone; scope not approved |
 
@@ -58,19 +58,54 @@ Additional interface and distribution conveniences include F4 menu access, autom
 
 ## v2.5.0 — Full Visual Convergence
 
-**Status: Development complete; release pending final stable-game compatibility validation.**
+**Status: Ongoing development — feature scope locked; compatibility, performance and installer validation in progress.**
 
 **Release scope**
 
 - Compatibility updates for Motor Town 0.7.21, with final validation against the stable game build.
 - Redesigned interface with 30 dedicated feature illustrations and improved feature-specific visualizations.
-- Refined navigation, settings and persistent interface preferences.
+- Refined navigation and expanded menu settings, including persistent interface preferences (detailed below).
 - Restored weather presets and improved time-of-day controls.
 - Context-sensitive vehicle controls and quality-of-life refinements.
 - Integrated official Discord access and manual Update Center.
 - Automated installer and in-place upgrade experience.
 
-The release has been prepared and tested against a public-test build of Motor Town 0.7.21. Final validation against the stable release is required before publication. No additional feature development is planned for this version.
+### Expanded menu settings
+
+More than a visual overhaul, v2.5.0 provides additional ways to personalize the interface. These settings are separate from the 68 gameplay and management capabilities.
+
+**Appearance & Display**
+
+- **Feature Illustrations:** Show or hide feature artwork without removing gameplay controls.
+- **Window Opacity:** Adjust the menu from 30% to 100% opacity.
+- **Startup Animation:** Enable or disable the automatic intro and replay it on demand.
+- **Show Status Bar:** Keep or hide the existing in-game status display.
+
+**Navigation & Controls**
+
+- **Custom Menu Toggle Key:** Choose an alternate shortcut; F4 always remains available.
+- **Remember Last Selected Tab:** Reopen on your last tab at the next game launch.
+- **Default Menu Tab:** Choose the starting tab when remembering the last tab is disabled.
+
+**Window & Layout**
+
+- **Remember Window Size & Position:** Save your preferred menu placement across sessions.
+- **Layout Presets:** Switch between Compact, Standard and Expanded.
+- **Center Window:** Quickly return the menu to the center of the screen.
+- **Reset Menu Preferences:** Restore default interface preferences without changing gameplay or saved game data.
+
+**Local Preferences & Support**
+
+- **Automatic Preference Saving:** Menu preferences are stored locally and automatically.
+- **Copy Build Information:** Copy the TCM version, developer and framework for support.
+
+[View the actual settings and opacity screenshots on the visual roadmap](https://getzucked.github.io/TCM-Motor-Town-Essentials/roadmap.html#v25-menu-settings). The existing status-bar toggle is retained.
+
+### Compatibility and release validation
+
+Testing on the evolving Motor Town 0.7.21 public-test branch has identified compatibility changes that require continued development of the installer and its bundled components. Appearance controls, Sunny, Rain, Fog, time controls and Instant Construction have been restored or validated in development testing. Background polling and menu performance have also been optimized; performance is still being evaluated, particularly in dense traffic and adverse weather.
+
+The installer will continue to be maintained and tested against relevant game build changes. Final compatibility, regression, upgrade and performance validation will take place on the stable Motor Town build before the public release. No additional features or fixed release date are committed. TCM v2.0.1 remains the current public release.
 
 ## v2.5.1 — Player Progression Update
 
@@ -93,7 +128,7 @@ Development will begin after v2.5.0 is released, using the stable Motor Town bui
 ## Roadmap and release policy
 
 - Approved releases have a fixed feature scope and release order. New suggestions are evaluated for a later release rather than added to an active milestone.
-- Compatibility, stability, security and critical bug fixes may be handled separately when necessary. Any impact on the roadmap will be explained publicly.
+- A locked feature scope does not freeze development: compatibility, performance, stability, installer maintenance, security and critical bug fixes may continue as the game evolves. Any impact on the roadmap will be explained publicly.
 - Features are not advertised as available until released. Planned features remain subject to technical feasibility and successful testing; any necessary scope change will be documented rather than silently removed or substituted.
 - Release dates are not promised before the required game version and validation are complete.
 - Multiplayer support is feature-dependent and intended only for authorized sessions where permitted. Session limitations will be documented.
