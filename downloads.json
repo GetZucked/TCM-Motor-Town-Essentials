@@ -6,22 +6,22 @@
     "itch",
     "moddb"
   ],
-  "collected_at": "2026-12-19T03:23:21Z",
+  "collected_at": "2026-12-19T04:15:28Z",
   "platforms": {
     "github": {
       "count": 33,
       "status": "automatic",
-      "updated_at": "2026-12-19T03:23:21Z"
+      "updated_at": "2026-12-19T04:15:28Z"
     },
     "itch": {
       "count": 0,
       "status": "automatic",
-      "updated_at": "2026-12-19T03:23:21Z"
+      "updated_at": "2026-12-19T04:15:28Z"
     },
     "moddb": {
       "count": 8,
-      "status": "stale",
-      "updated_at": "2026-12-19T02:43:13Z"
+      "status": "automatic",
+      "updated_at": "2026-12-19T04:15:28Z"
     },
     "nexus": {
       "count": null,
@@ -98,19 +98,19 @@
         "moddb": 8,
         "nexus": null
       },
-      "complete": false
+      "complete": true
     }
   },
   "moddb_files": {
     "TCM_v2.0.0_Setup.exe": {
       "count": 5,
-      "status": "stale",
-      "updated_at": "2026-12-19T02:43:13Z"
+      "status": "automatic",
+      "updated_at": "2026-12-19T04:15:28Z"
     },
     "TCM_v2.0.1_Setup.exe": {
       "count": 3,
-      "status": "stale",
-      "updated_at": "2026-12-19T02:43:13Z"
+      "status": "automatic",
+      "updated_at": "2026-12-19T04:15:28Z"
     }
   }
 }
