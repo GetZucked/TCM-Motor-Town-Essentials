@@ -116,7 +116,7 @@ For detailed functionality, instructions and compatibility information, visit th
 
 ## Downloads & Installation
 
-**Current public release: [v2.0.1 — Instant Construction Hotfix](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/tag/v2.0.1)**
+**Current public release: [v2.0.2 — Community Quality of Life Update](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/tag/v2.0.2)**
 
 The hotfix resolves the reported native compatibility issue on Motor Town v0.7.20 Stable. All 68 existing capabilities are retained. Player-hosted construction and save persistence have been verified by the developer.
 
@@ -156,11 +156,11 @@ Security reports, file integrity information and independent review updates are 
 - [v2.0.0 Installer VirusTotal Report](https://www.virustotal.com/gui/file/96afc3303549b140d25fa700afc28432a78afa1f664efcb25f7ac8bba2022bb4)
 - [v2.0.0 DLL VirusTotal Report](https://www.virustotal.com/gui/file/7a1dc8600bfeb8c09230988c87626dad517f063db9b94376fdcf5100e4eb3681)
 
-### Current v2.0.1 Installer SHA-256
+### Current v2.0.2 Installer SHA-256
 
-    84d35d5e7513cc7df29f8c437d8c0a6e596540a031e62b06a9b0019ffa6e4486
+    d1c1e13cf1f5983372467b507bd18d686bf23f0615f00adefb5ff86d6a00d744
 
-This checksum applies to `TCM_v2.0.1_Setup.exe`. The developer reports a Malwarebytes scan with no threats detected. The VirusTotal reports above apply to v2.0.0 only.
+This checksum applies to `TCM_v2.0.2_Setup.exe`. The developer reports a Malwarebytes scan with no threats detected. The VirusTotal reports above apply to v2.0.0 only.
 
 ### Original v2.0.0 Installer SHA-256
 

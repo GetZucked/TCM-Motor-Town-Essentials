@@ -5,7 +5,7 @@
 **Less Grinding. More Playing.**  
 **Your Game. Your Rules.**
 
-Last updated: December 18, 2026
+Last updated: December 19, 2026
 
 This roadmap sets out the planned release order for TCM. Our focus is reliable gameplay customization, a polished interface, ease of installation, and meaningful quality-of-life improvements. TCM remains free, with no paywalls or subscriptions.
 
@@ -14,8 +14,8 @@ This roadmap sets out the planned release order for TCM. Our focus is reliable g
 | Version | Release | Status |
 | --- | --- | --- |
 | v2.0.0 | First public release — 68 gameplay and management capabilities | Previous release |
-| v2.0.1 | Instant Construction Hotfix | Released — current public version |
-| v2.0.2 | Community Quality of Life Update — customization and five interface languages | Planned December 19, 2026 at 4:00 PM CST; release candidate tested on v0.7.20 Stable |
+| v2.0.1 | Instant Construction Hotfix | Previous release |
+| v2.0.2 | Community Quality of Life Update — customization and five interface languages | Released December 19, 2026 — current public version |
 | v2.5.0 | Full Visual Convergence | Ongoing development — feature scope locked; compatibility, performance and installer validation |
 | v2.5.1 | Player Progression Update — 3 planned gameplay features | Scope locked; development begins after v2.5.0 release |
 | v2.6.0 | To be determined | Future milestone; scope not approved |
@@ -48,7 +48,7 @@ Additional interface and distribution conveniences include F4 menu access, autom
 
 ## v2.0.1 — Instant Construction Hotfix
 
-**Status: Released — current public version (December 17, 2026).**
+**Status: Previous public version (December 17, 2026).**
 
 - Resolved the reported native compatibility issue affecting Instant Construction on Motor Town v0.7.20 Stable.
 - Player-hosted construction and save persistence verified by the developer.
@@ -59,13 +59,15 @@ Additional interface and distribution conveniences include F4 menu access, autom
 
 ## v2.0.2 — Community Quality of Life Update
 
-**Status: Release candidate — tested by the developer on Motor Town v0.7.20 Stable; not yet publicly released.**
+**Status: Released — current public version; developer validated on Motor Town v0.7.20 Stable.**
 
-**Planned public release: Saturday, December 19, 2026 at 4:00 PM CST (22:00 UTC).**
+**Public release: Saturday, December 19, 2026.**
+
+[View v2.0.2 release](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/tag/v2.0.2)
 
 With no confirmed release date for Motor Town v0.7.21, we don't want players on the current stable game to wait for requested interface improvements. Community feedback has made customization and language support a priority, so these quality-of-life changes are being brought forward to TCM v2.0.2 for Motor Town v0.7.20 Stable.
 
-This is a targeted interim update focused on accessibility, personalization and community support. All 68 existing gameplay and management capabilities and the v2.0.1 Instant Construction hotfix are retained. TCM v2.0.1 remains the current public release until v2.0.2 is published.
+This is a targeted interim update focused on accessibility, personalization and community support. All 68 existing gameplay and management capabilities and the v2.0.1 Instant Construction hotfix are retained. TCM v2.0.2 is the current public release.
 
 ### Language support
 
@@ -81,7 +83,7 @@ Switch languages instantly under **Settings → Menu Settings → Language**. La
 
 ### Expanded menu settings
 
-The v2.0.2 release candidate provides additional ways to personalize the interface. These settings are separate from the 68 gameplay and management capabilities.
+v2.0.2 provides additional ways to personalize the interface. These settings are separate from the 68 gameplay and management capabilities.
 
 **Appearance & Display**
 
@@ -135,7 +137,7 @@ The v2.0.2 release candidate provides additional ways to personalize the interfa
 
 Testing on the evolving Motor Town 0.7.21 public-test branch has identified compatibility changes that require continued development of the installer and its bundled components. Appearance controls, Sunny, Rain, Fog, time controls and Instant Construction have been restored or validated in development testing. Background polling and menu performance have also been optimized; performance is still being evaluated, particularly in dense traffic and adverse weather.
 
-The installer will continue to be maintained and tested against relevant game build changes. Final compatibility, regression, upgrade and performance validation will take place on the stable Motor Town build before the public release. No additional features or fixed v2.5.0 release date are committed. TCM v2.0.1 remains the current public release until v2.0.2 is published.
+The installer will continue to be maintained and tested against relevant game build changes. Final compatibility, regression, upgrade and performance validation will take place on the stable Motor Town build before the public release. No additional features or fixed v2.5.0 release date are committed. TCM v2.0.2 is the current public release.
 
 ## v2.5.1 — Player Progression Update
 
@@ -160,7 +162,7 @@ Development will begin after v2.5.0 is released, using the stable Motor Town bui
 - Approved releases have a fixed feature scope and release order. v2.0.2 is a documented interim update that brings customization, language accessibility and community support forward because 0.7.21 has no confirmed release date. The remaining v2.5.0 visual overhaul and v2.5.1 progression scope are unchanged. New gameplay suggestions are evaluated for future releases.
 - A locked feature scope does not freeze development: compatibility, performance, stability, installer maintenance, security and critical bug fixes may continue as the game evolves. Any impact on the roadmap will be explained publicly.
 - Features are not advertised as available until released. Planned features remain subject to technical feasibility and successful testing; any necessary scope change will be documented rather than silently removed or substituted.
-- The planned v2.0.2 release is December 19, 2026 at 4:00 PM CST. No release date is committed for v2.5.0 until stable Motor Town 0.7.21 is available and validation is complete.
+- v2.0.2 was released December 19, 2026. No release date is committed for v2.5.0 until stable Motor Town 0.7.21 is available and validation is complete.
 - Multiplayer support is feature-dependent and intended only for authorized sessions where permitted. Session limitations will be documented.
 - Future versions will be added to this roadmap only after their scope is approved. Community suggestions are welcome but are not automatic release commitments.
 
