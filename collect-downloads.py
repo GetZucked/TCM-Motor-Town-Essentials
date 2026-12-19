@@ -14,6 +14,7 @@ ITCH_URL = 'https://getzucked134.itch.io/tcm-motor-town-essentials'
 MODDB_FILES = {
     'TCM_v2.0.0_Setup.exe': 'https://www.moddb.com/mods/tommys-custom-menu-motor-town-essentials/downloads/tcm-v200-official-public-release-installer',
     'TCM_v2.0.1_Setup.exe': 'https://www.moddb.com/mods/tommys-custom-menu-motor-town-essentials/downloads/tcm-v2-0-1-setup',
+    'TCM_v2.0.2_Setup.exe': 'https://www.moddb.com/mods/tommys-custom-menu-motor-town-essentials/downloads/tcm-v2-0-2-setup',
 }
 MODDB_LEGACY_FILE = 'TCM_v2.0.0_Setup.exe'
 MODDB_AGENT = 'TCM-download-stats/1.1'
