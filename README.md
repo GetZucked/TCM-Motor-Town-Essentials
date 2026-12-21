@@ -1,296 +1,192 @@
-
 <div align="center">
-
-# TOMMY'S CUSTOM MENU
-
-### M O T O R　T O W N　E S S E N T I A L S
 
 <a href="https://getzucked.github.io/TCM-Motor-Town-Essentials/">
-  <img src="https://raw.githubusercontent.com/GetZucked/TCM-Motor-Town-Essentials/main/images/Neon%20TCM%20Vehicle%20Lineup%20Banner%20v2.0.1.png" alt="Tommy's Custom Menu" width="100%">
+  <img src="images/Neon%20TCM%20Vehicle%20Lineup%20Banner%20v2.0.1.png" alt="Tommy's Custom Menu — Motor Town Essentials" width="100%">
 </a>
 
-### YOUR GAME. YOUR RULES.
+# Tommy's Custom Menu (TCM) — Motor Town Essentials
 
-[![Release](https://img.shields.io/github/v/release/GetZucked/TCM-Motor-Town-Essentials?style=for-the-badge&color=9333EA&label=Latest%20Release)](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/GetZucked/TCM-Motor-Town-Essentials/total?style=for-the-badge&color=EC4899)](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases)
+**LESS GRINDING. MORE PLAYING.**
+
+[![Latest release](https://img.shields.io/github/v/release/GetZucked/TCM-Motor-Town-Essentials?style=for-the-badge&color=9333EA&label=Latest%20Release)](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/latest)
+[![GitHub downloads](https://img.shields.io/github/downloads/GetZucked/TCM-Motor-Town-Essentials/total?style=for-the-badge&color=EC4899&label=GitHub%20Downloads)](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases)
 [![Free Forever](https://img.shields.io/badge/Free-Forever-06B6D4?style=for-the-badge)](https://getzucked.github.io/TCM-Motor-Town-Essentials/)
 
-[![Website](https://img.shields.io/badge/Official-Website-06B6D4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://getzucked.github.io/TCM-Motor-Town-Essentials/)
+[![Download TCM v2.1.0](https://img.shields.io/badge/Download-TCM%20v2.1.0-9333EA?style=for-the-badge&logo=github&logoColor=white)](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/download/v2.1.0/TCM_v2.1.0_Setup.exe)
+[![Official Website](https://img.shields.io/badge/Official-Website-06B6D4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://getzucked.github.io/TCM-Motor-Town-Essentials/)
 [![Discord](https://img.shields.io/badge/Join-Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/MJJ9Yveduk)
-[![Nexus Mods](https://img.shields.io/badge/Nexus-Mods-DA8E35?style=for-the-badge&logo=nexusmods&logoColor=white)](https://www.nexusmods.com/motortownbehindthewheel/mods/253)
-[![YouTube](https://img.shields.io/badge/YouTube-GetZucked-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@GetZucked134)
 
-**Independent Development · Custom Tools · Community Driven**
+**100% Free · No advertisements · No subscriptions · No premium features**
 
 </div>
 
 ---
 
-## Official Showcase Trailer — v2.0.0
+## Now available — v2.1.0: The Essentials Expansion
 
-<div align="center">
+**Released December 21, 2026 · Motor Town v0.7.20 Stable · Windows PC**
 
-<a href="https://youtu.be/mpswN8Sbnm4">
-  <img src="https://img.youtube.com/vi/mpswN8Sbnm4/maxresdefault.jpg" alt="TCM v2.0.0 Official Showcase Trailer — Click to Watch" width="100%">
-</a>
+TCM is an independent, native in-game gameplay customization and management menu for **Motor Town: Behind the Wheel**. The Essentials Expansion brings new ways to personalize your interface, operate recovery equipment, travel between destinations and customize player progression.
 
-[![Watch Trailer](https://img.shields.io/badge/Watch-Official_Showcase_Trailer-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/mpswN8Sbnm4)
+### What's new
 
-**Experience Tommy's Custom Menu in action.**
+| Area | Highlights |
+| :--- | :--- |
+| **Custom themes** | 12 built-in themes, custom theme creation, matching banners, branding and icons, and live previews before applying. |
+| **Advanced towing** | Independent, theme-compatible in-cab towing panel with dynamically discovered and categorized supported equipment controls. |
+| **Job teleportation** | Dedicated Cargo, Rescue, Towing and Taxi sections, plus expanded in-vehicle waypoint teleportation. |
+| **Player progression** | Adjustable global and individual category XP multipliers, manual XP adjustment and permanent-change acknowledgment. |
+| **Interface & performance** | Collapsible settings, refined navigation, redesigned icons and reduced unnecessary background processing and diagnostic logging. |
 
-A cinematic showcase of TCM's redesigned interface, vehicle protection, delivery teleportation, instant construction and more.
-
-[Watch on YouTube](https://youtu.be/mpswN8Sbnm4) · [Watch on the Official Website](https://getzucked.github.io/TCM-Motor-Town-Essentials/#trailer)
-
-</div>
-
----
+**[Explore the new v2.1.0 interface and screenshots](https://getzucked.github.io/TCM-Motor-Town-Essentials/#community-update)** · **[Read the full v2.1.0 release notes](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/tag/v2.1.0)**
 
 ## About TCM
 
-Tommy's Custom Menu (TCM) is an independently developed modification for **Motor Town: Behind The Wheel**.
+TCM brings vehicle customization, player controls, fleet management, property tools, job utilities and more together in a dedicated, organized interface installed directly into Motor Town. No separately launched trainer application is needed during gameplay.
 
-TCM combines player customization, vehicle management, fleet automation, property management, delivery utilities and quality-of-life enhancements into a unified neon-glass interface.
+### Gameplay & management features
 
-Designed around accessibility, customization and community feedback, TCM gives players greater control over their Motor Town experience.
-
-**No paywalls. No subscriptions. Free forever.**
-
----
-
-## Features
-
-| Category | Features |
+| Category | Examples |
 | :--- | :--- |
-| Player | Movement adjustments, player controls and supported payout utilities |
-| Vehicle | Vehicle protection, performance settings and appearance customization |
-| Fuel & Energy | Fuel and energy management |
-| Hauling | Cargo information and delivery teleportation |
-| Towing | Trailer management and landing gear controls |
-| Property | Real estate, property statistics and instant construction |
-| Company | Fleet maintenance, financial statistics and company economics |
-| World | Supported world and environment controls |
-| Settings | Menu customization and configuration |
+| Player | Payout customization, movement and physics controls, teleportation and progression settings. |
+| Property | Property statistics, real estate tools and supported Instant Construction. |
+| Vehicle | Engine tuning, vehicle performance and appearance, fuel and energy controls, vehicle protection. |
+| Hauling | Heavy-haul utilities, trailer controls and cargo management. |
+| Towing | Heavy recovery, hydraulic assistance, remote winches and advanced in-cab equipment controls. |
+| Job Teleportation | Cargo, rescue, towing and taxi pickup/drop-off or delivery utilities, where supported. |
+| Company | Company economics, fleet automation, maintenance, repair and refueling tools. |
+| World | Time, weather and supported world settings. |
+| Troll & player targeting | Optional player-targeting and interaction tools for consenting participants in permitted environments. |
+| Settings | Themes and custom colors, language selection, opacity, startup animation, navigation, saved layout and reset options. |
 
-Certain features require single-player or locally hosted multiplayer sessions.
+The menu supports five interface languages: English, Brazilian Portuguese, German, Spanish and French. Some technical messages and game-specific names remain in English.
 
-For detailed functionality, instructions and compatibility information, visit the official user manual.
+## See TCM in action
 
-[![User Manual](https://img.shields.io/badge/Read-Official_User_Manual-9333EA?style=for-the-badge&logo=readthedocs&logoColor=white)](https://getzucked.github.io/TCM-Motor-Town-Essentials/manual.html)
+**[Official cinematic showcase](https://www.youtube.com/watch?v=mpswN8Sbnm4)** · **[Gameplay showcase](https://www.youtube.com/watch?v=i9X8ITZK4HI)** · **[Installation walkthrough](https://www.youtube.com/watch?v=r5uk_HKS-dE)**
 
----
-
-## Interface Showcase
-
-<div align="center">
-
-### Vehicle Controls
-
-<img src="images/Vehicle%20controls%20with%20Semi.PNG" alt="TCM Vehicle Controls" width="90%">
-
-### Company Management
-
-<img src="images/Company%20Stats.PNG" alt="TCM Company Statistics" width="90%">
-
-### Vehicle Performance
-
-<img src="images/Vehicle%20Performance.PNG" alt="TCM Vehicle Performance" width="90%">
-
-### Construction Management
-
-<img src="images/Construction%20Management.PNG" alt="TCM Construction Management" width="90%">
-
-### Delivery Teleportation
-
-<img src="images/delivery.PNG" alt="TCM Delivery Teleportation" width="90%">
-
-### Property Statistics
-
-<img src="images/Property%20Stats.PNG" alt="TCM Property Statistics" width="90%">
-
-</div>
-
-> Screenshots and showcase footage may include the developer build. Internal development tools are not included in the public release.
-
----
-
-## Downloads & Installation
-
-**Current public release: [v2.0.2 — Community Quality of Life Update](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/tag/v2.0.2)**
-
-The hotfix resolves the reported native compatibility issue on Motor Town v0.7.20 Stable. All 68 existing capabilities are retained. Player-hosted construction and save persistence have been verified by the developer.
+The following screenshots show earlier TCM interfaces and gameplay features. See the [latest release showcase](https://getzucked.github.io/TCM-Motor-Town-Essentials/#community-update) for the current v2.1.0 themes and navigation.
 
 <div align="center">
 
-[![Download](https://img.shields.io/badge/Download-Latest_Release-06B6D4?style=for-the-badge&logo=github&logoColor=white)](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/latest)
+<img src="images/Vehicle%20controls%20with%20Semi.PNG" alt="Earlier TCM vehicle control interface" width="48%">
+<img src="images/Company%20Stats.PNG" alt="Earlier TCM company statistics interface" width="48%">
+<img src="images/Construction%20Management.PNG" alt="Earlier TCM construction management interface" width="48%">
+<img src="images/delivery.PNG" alt="Earlier TCM delivery teleportation interface" width="48%">
 
 </div>
 
-### Requirements
+Developer-only controls shown in older images are not included in the public release.
 
-- Windows PC
-- Motor Town: Behind The Wheel
-- UE4SS framework, included with the TCM installer
+## Download & installation
 
-### Installation
+**Current public release: [v2.1.0 — The Essentials Expansion](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/tag/v2.1.0)**
 
-1. Download the latest official TCM release.
-2. Review the release information and security notices.
-3. Extract the downloaded archive if applicable.
-4. Follow the installation instructions in the official user manual.
-5. Launch Motor Town and follow the documented menu activation instructions.
+[Download TCM_v2.1.0_Setup.exe](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/download/v2.1.0/TCM_v2.1.0_Setup.exe)
 
-The TCM installer supports in-place upgrades without requiring users to uninstall previous compatible versions.
+1. Close Motor Town completely.
+2. Download the official Windows installer.
+3. Run the installer and follow the setup instructions.
+4. Launch Motor Town and press **F4** to open TCM.
 
-Always obtain TCM through official distribution channels.
+The automated installer includes the required UE4SS components. Existing users can upgrade an installed compatible version directly without uninstalling it. The installer is designed to preserve existing compatible UE4SS files, preferences, logs and unrelated mods.
 
----
+**Requirements:** Motor Town: Behind the Wheel v0.7.20 Stable, Windows PC. Back up your saves before using gameplay modifications.
 
-## Security & Transparency
+Use the [installation guide](https://getzucked.github.io/TCM-Motor-Town-Essentials/how-to-install-motor-town-mods.html) or [user manual](https://getzucked.github.io/TCM-Motor-Town-Essentials/manual.html) for further help.
 
-TCM currently uses an unsigned installer. Windows SmartScreen or Smart App Control may display warnings or prevent installation.
+## Multiplayer & gameplay compatibility
 
-Security reports, file integrity information and independent review updates are available through the official website.
+TCM is available in standalone, player-hosted and joined multiplayer sessions, including dedicated-server connections. Individual features depend on the active vehicle, job, native game behavior and server authority. Not every feature works in every session.
 
-- [Official Security & Verification Information](https://getzucked.github.io/TCM-Motor-Town-Essentials/#verification)
-- [v2.0.0 Installer VirusTotal Report](https://www.virustotal.com/gui/file/96afc3303549b140d25fa700afc28432a78afa1f664efcb25f7ac8bba2022bb4)
-- [v2.0.0 DLL VirusTotal Report](https://www.virustotal.com/gui/file/7a1dc8600bfeb8c09230988c87626dad517f063db9b94376fdcf5100e4eb3681)
+Use TCM only where modifications are permitted by the server operator and obtain consent before affecting another player. Always respect the game's rules, other players and applicable server rules.
 
-### Current v2.0.2 Installer SHA-256
+- XP adjustments are permanent. Read the in-menu warning before changing XP.
+- Do not teleport vehicles carrying strapped cargo.
+- Complete jobs manually after teleportation.
+- Advanced towing controls depend on supported equipment and available native actions.
 
-    d1c1e13cf1f5983372467b507bd18d686bf23f0615f00adefb5ff86d6a00d744
+## Security & transparency
 
-This checksum applies to `TCM_v2.0.2_Setup.exe`. The developer reports a Malwarebytes scan with no threats detected. The VirusTotal reports above apply to v2.0.0 only.
+TCM uses an **unsigned Windows installer**. Windows SmartScreen or Smart App Control may warn or block it.
 
-### Original v2.0.0 Installer SHA-256
+The developer reports that the v2.1.0 distribution installer passed local Malwarebytes testing. A clean scan does not guarantee safety; users should review verification information and make their own decision before installing.
 
-    96afc3303549b140d25fa700afc28432a78afa1f664efcb25f7ac8bba2022bb4
+Previous v2.0.0 VirusTotal results included detections on the installer and DLL and were submitted for suspected false-positive evaluation. The reports below are historical and do not describe the v2.1.0 installer.
 
-This checksum applies to the original v2.0.0 installer executable, not the outer distribution archive.
+- [Historical v2.0.0 installer VirusTotal report](https://www.virustotal.com/gui/file/96afc3303549b140d25fa700afc28432a78afa1f664efcb25f7ac8bba2022bb4)
+- [Historical v2.0.0 DLL VirusTotal report](https://www.virustotal.com/gui/file/7a1dc8600bfeb8c09230988c87626dad517f063db9b94376fdcf5100e4eb3681)
+- [Current release information and verification](https://getzucked.github.io/TCM-Motor-Town-Essentials/#verification)
 
-A matching checksum verifies file identity, not safety. Review available security findings before installing.
+Nexus Mods quarantine review was pending at the time of this release. Obtain TCM from the official distribution channels.
 
----
+### Current v2.1.0 Installer SHA-256
 
-## Multiplayer Compatibility
+```text
+8fb976ecff147dbe4c42577e02be274b64e7bb988ec1603e09fb623e50578fde
+```
 
-TCM is primarily intended for single-player and player-hosted multiplayer sessions.
+This checksum applies to `TCM_v2.1.0_Setup.exe`.
 
-Some features require host authority, and remote multiplayer functionality may be limited.
+To verify a downloaded copy in Windows Command Prompt, run the following from the directory containing the installer:
 
-Always respect server rules, other players and the game's applicable terms. Obtain permission before using modifications in multiplayer environments.
+```cmd
+certutil -hashfile "TCM_v2.1.0_Setup.exe" SHA256
+```
 
----
+A matching SHA-256 verifies the file's identity, not its safety. Do not use modified or unofficially repackaged installers.
 
-## Development & Technology
+## Development & roadmap
 
-<div align="center">
+TCM is independently developed using C++, Lua, UE4SS and Dear ImGui. It is packaged with an automated Inno Setup installer.
 
-![C++](https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
-![Lua](https://img.shields.io/badge/Lua-2C2D72?style=for-the-badge&logo=lua&logoColor=white)
-![Unreal Engine](https://img.shields.io/badge/Unreal_Engine-313131?style=for-the-badge&logo=unrealengine&logoColor=white)
-![UE4SS](https://img.shields.io/badge/UE4SS-9333EA?style=for-the-badge)
-![Dear ImGui](https://img.shields.io/badge/Dear_ImGui-EC4899?style=for-the-badge)
-![Inno Setup](https://img.shields.io/badge/Inno_Setup-555555?style=for-the-badge)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS](https://img.shields.io/badge/CSS-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+The [official development roadmap](https://getzucked.github.io/TCM-Motor-Town-Essentials/roadmap.html) tracks released milestones and approved development scope. Future changes are subject to compatibility and gameplay testing.
 
-</div>
-
-TCM combines native and scripted game integrations, custom interface development, automated release packaging and interactive documentation.
-
-Development and artwork are assisted by OpenAI ChatGPT.
-
----
-
-## Project Philosophy
-
-- **Free Forever** — No paywalls, subscriptions or premium feature restrictions.
-- **Quality First** — Practical functionality, polished interfaces and iterative testing.
-- **Community Driven** — Community feedback, bug reports and suggestions help shape development.
-- **Transparent Releases** — Official downloads, documentation, licensing and security information.
-- **Independent Development** — Built for the community.
-
----
-
-## Official Resources
+## Official resources
 
 | Resource | Link |
 | :--- | :--- |
-| Official Website | [Visit Website](https://getzucked.github.io/TCM-Motor-Town-Essentials/) |
-| Official Showcase Trailer | [Watch on YouTube](https://youtu.be/mpswN8Sbnm4) |
-| YouTube Channel | [GetZucked](https://www.youtube.com/@GetZucked1) |
-| User Manual | [Interactive Documentation](https://getzucked.github.io/TCM-Motor-Town-Essentials/manual.html) |
-| Official Downloads | [GitHub Releases](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/latest) |
-| Community & Support | [Discord Server](https://discord.gg/MJJ9Yveduk) |
-| Nexus Mods | [Project Listing](https://www.nexusmods.com/motortownbehindthewheel/mods/253) |
-| Developer Profile | [GetZucked on GitHub](https://github.com/GetZucked) |
+| Official website | [TCM — Motor Town Essentials](https://getzucked.github.io/TCM-Motor-Town-Essentials/) |
+| GitHub releases | [Latest official release](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/latest) |
+| User manual | [Interactive documentation](https://getzucked.github.io/TCM-Motor-Town-Essentials/manual.html) |
+| Development roadmap | [Official roadmap](https://getzucked.github.io/TCM-Motor-Town-Essentials/roadmap.html) |
+| Discord | [Official community and support](https://discord.gg/MJJ9Yveduk) |
+| ModDB | [Official project files](https://www.moddb.com/mods/tommys-custom-menu-motor-town-essentials/downloads) |
+| itch.io | [Official project page](https://getzucked134.itch.io/tcm-motor-town-essentials) |
+| Nexus Mods | [Project listing](https://www.nexusmods.com/motortownbehindthewheel/mods/253) |
+| YouTube | [GetZucked](https://www.youtube.com/@GetZucked134) |
+| Facebook | [GetZuckedDev](https://www.facebook.com/GetZuckedDev/) |
+| Community feedback | [GitHub Discussions](https://github.com/GetZucked/TCM-Motor-Town-Essentials/discussions) |
 
----
+Worldwide download totals across reporting distribution platforms are available on the official website.
 
-## Development & Production Credits
+## Credits
 
-<div align="center">
+- **GetZucked** — Creator & Sole Developer
+- **Girded_Loins** — Lead QA & Development Contributor
+- **THEO** — Sound Design & Brazilian Portuguese Localization Reviewer
+- **UE4SS & Dear ImGui** — Framework and interface technology
+- **OpenAI ChatGPT** — AI-assisted development and artwork
 
-### GetZucked
+Thank you to everyone who has downloaded, tested and supported TCM.
 
-**Creator & Sole Developer**
+## License & disclaimer
 
-Project development, interface design, implementation, documentation, release packaging and cinematic showcase production.
+TCM's original content is subject to its custom license and terms included with the installer. Third-party components remain subject to their respective licenses.
 
----
+- [Repository license notice](TCM-v2.0.0-LICENSE-TCM.txt)
+- [Third-party license notices](THIRD-PARTY-LICENSES.txt)
 
-### Girded_Loins
-
-**Lead QA & Development Contributor**
-
-Quality assurance, gameplay testing, bug identification and development feedback.
-
----
-
-### THEO
-
-**Soundtrack Production & Mixing**
-
-Custom soundtrack production and mixing for the official TCM v2.0.0 cinematic showcase trailer.
-
-</div>
-
----
-
-## Special Thanks
-
-Thank you to everyone who has supported Tommy's Custom Menu throughout its development.
-
-From early testing and bug reports to community feedback and feature suggestions, your contributions continue to help improve the project.
-
----
-
-## Licensing & Disclaimer
-
-Original TCM content is governed by its custom license.
-
-Third-party components remain subject to their respective licenses.
-
-- [TCM License](TCM-v2.0.0-LICENSE-TCM.txt)
-- [Third-Party License Notices](THIRD-PARTY-LICENSES.txt)
-
-Tommy's Custom Menu is an independent community modification for Motor Town: Behind The Wheel.
-
-TCM is not affiliated with, endorsed by or officially associated with P3 Games.
+TCM is an independent community modification. It is not affiliated with or endorsed by P3 Games or the developers of Motor Town: Behind the Wheel. The base game must be purchased separately.
 
 ---
 
 <div align="center">
-
-# T C M
-
-### YOUR GAME. YOUR RULES.
 
 **Built for the community. Free forever.**
 
-[Official Website](https://getzucked.github.io/TCM-Motor-Town-Essentials/) · [YouTube](https://www.youtube.com/@GetZucked1) · [Discord](https://discord.gg/MJJ9Yveduk) · [GitHub](https://github.com/GetZucked)
+**YOUR GAME. YOUR RULES.**
 
-**© 2026 GetZucked**
+[Official Website](https://getzucked.github.io/TCM-Motor-Town-Essentials/) · [Download TCM](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/tag/v2.1.0) · [Discord](https://discord.gg/MJJ9Yveduk)
 
 </div>
