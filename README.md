@@ -8,6 +8,8 @@
 
 **LESS GRINDING. MORE PLAYING.**
 
+**83 Gameplay Features · 12 Themes + Custom Themes · 5 Languages**
+
 [![Latest release](https://img.shields.io/github/v/release/GetZucked/TCM-Motor-Town-Essentials?style=for-the-badge&color=9333EA&label=Latest%20Release)](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/latest)
 [![GitHub downloads](https://img.shields.io/github/downloads/GetZucked/TCM-Motor-Town-Essentials/total?style=for-the-badge&color=EC4899&label=GitHub%20Downloads)](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases)
 [![Free Forever](https://img.shields.io/badge/Free-Forever-06B6D4?style=for-the-badge)](https://getzucked.github.io/TCM-Motor-Town-Essentials/)
