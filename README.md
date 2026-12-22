@@ -1,20 +1,20 @@
 <div align="center">
 
 <a href="https://getzucked.github.io/TCM-Motor-Town-Essentials/">
-  <img src="images/Neon%20TCM%20Vehicle%20Lineup%20Banner%20v2.0.1.png" alt="Tommy's Custom Menu — Motor Town Essentials" width="100%">
+  <img src="images/Neon%20TCM%20Vehicle%20Lineup%20Banner%20v2.5.0.png" alt="Tommy's Custom Menu — Motor Town Essentials" width="100%">
 </a>
 
 # Tommy's Custom Menu (TCM) — Motor Town Essentials
 
 **LESS GRINDING. MORE PLAYING.**
 
-**83 Gameplay Features · 12 Themes + Custom Themes · 5 Languages**
+**84 Gameplay Features · 12 Themes + Custom Themes · 5 Languages**
 
 [![Latest release](https://img.shields.io/github/v/release/GetZucked/TCM-Motor-Town-Essentials?style=for-the-badge&color=9333EA&label=Latest%20Release)](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/latest)
 [![GitHub downloads](https://img.shields.io/github/downloads/GetZucked/TCM-Motor-Town-Essentials/total?style=for-the-badge&color=EC4899&label=GitHub%20Downloads)](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases)
 [![Free Forever](https://img.shields.io/badge/Free-Forever-06B6D4?style=for-the-badge)](https://getzucked.github.io/TCM-Motor-Town-Essentials/)
 
-[![Download TCM v2.1.1](https://img.shields.io/badge/Download-TCM%20v2.1.1-9333EA?style=for-the-badge&logo=github&logoColor=white)](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/download/v2.1.1/TCM_v2.1.1_Setup.exe)
+[![Download TCM v2.5.0](https://img.shields.io/badge/Download-TCM%20v2.5.0-9333EA?style=for-the-badge&logo=github&logoColor=white)](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/download/v2.5.0/TCM_v2.5.0_Setup.exe)
 [![Official Website](https://img.shields.io/badge/Official-Website-06B6D4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://getzucked.github.io/TCM-Motor-Town-Essentials/)
 [![Discord](https://img.shields.io/badge/Join-Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/MJJ9Yveduk)
 
@@ -24,7 +24,26 @@
 
 ---
 
-## Now available — v2.1.1: Vehicle Tuning Stability Hotfix
+## Now available — v2.5.0: Compatibility & Controls Update
+
+**Released December 22, 2026 · Motor Town 0.7.21 · Windows PC**
+
+TCM is ready for Motor Town 0.7.21, with restored native functionality and the community's most-requested improvements.
+
+| Area | Highlights |
+| :--- | :--- |
+| **Unlimited Stamina** | Optional toggle to keep running; normal stamina drain resumes when disabled. |
+| **Live player sliders** | Adjust movement speed, gravity and character size without toggling effects off. |
+| **Keybind Manager** | Bind 23 supported actions using F1–F24, letters, numbers, punctuation, numpad and modifier combinations. Local saved preferences, duplicate and reserved key checks. |
+| **Player progression** | Add 1 Level replaces manual XP amount entry; native readback confirms progression. XP changes are permanent. |
+| **Compatibility** | Restored Instant Construction, property stats and valuation, and supported Sunny/Rain/Fog/Restore Weather Defaults controls for Motor Town 0.7.21. |
+| **Towing** | Improved Rotator and in-cab hydraulics, expanded component coverage, PTO throttle readback and preserved release-to-stop behavior. |
+
+**[Read the complete v2.5.0 release notes](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/tag/v2.5.0)** · **[Explore the latest update](https://getzucked.github.io/TCM-Motor-Town-Essentials/#community-update)**
+
+All previous v2.1.1 features, themes and stability fixes carry forward. Unlimited Stamina increases the existing 83 gameplay and management capabilities to 84; keybinds and usability changes are not counted as duplicate gameplay capabilities.
+
+### v2.1.1 — Vehicle Tuning Stability Hotfix (previous release)
 
 - Automatic retention of applied vehicle tuning after heavy impacts, including Big Haul and attached-trailer tuning.
 - Corrected unreadable Apply Theme and Revert Preview buttons in the Minimalist theme.
@@ -58,7 +77,7 @@ TCM brings vehicle customization, player controls, fleet management, property to
 
 | Category | Examples |
 | :--- | :--- |
-| Player | Payout customization, movement and physics controls, teleportation and progression settings. |
+| Player | Unlimited Stamina, payout customization, live movement and physics controls, teleportation and progression settings. |
 | Property | Property statistics, real estate tools and supported Instant Construction. |
 | Vehicle | Engine tuning, vehicle performance and appearance, fuel and energy controls, vehicle protection. |
 | Hauling | Heavy-haul utilities, trailer controls and cargo management. |
@@ -67,7 +86,7 @@ TCM brings vehicle customization, player controls, fleet management, property to
 | Company | Company economics, fleet automation, maintenance, repair and refueling tools. |
 | World | Time, weather and supported world settings. |
 | Troll & player targeting | Optional player-targeting and interaction tools for consenting participants in permitted environments. |
-| Settings | Themes and custom colors, language selection, opacity, startup animation, navigation, saved layout and reset options. |
+| Settings | Themes and custom colors, language selection, Keybind Manager, opacity, startup animation, navigation, saved layout and reset options. |
 
 The menu supports five interface languages: English, Brazilian Portuguese, German, Spanish and French. Some technical messages and game-specific names remain in English.
 
@@ -75,7 +94,7 @@ The menu supports five interface languages: English, Brazilian Portuguese, Germa
 
 **[Official cinematic showcase](https://www.youtube.com/watch?v=mpswN8Sbnm4)** · **[Gameplay showcase](https://www.youtube.com/watch?v=i9X8ITZK4HI)** · **[Installation walkthrough](https://www.youtube.com/watch?v=r5uk_HKS-dE)**
 
-The following screenshots show earlier TCM interfaces and gameplay features. See the [latest release showcase](https://getzucked.github.io/TCM-Motor-Town-Essentials/#community-update) for the v2.1 themes and navigation retained in v2.1.1.
+The following screenshots show earlier TCM interfaces and gameplay features. See the [latest release showcase](https://getzucked.github.io/TCM-Motor-Town-Essentials/#community-update) for the v2.1 themes and navigation retained in v2.5.0.
 
 <div align="center">
 
@@ -90,9 +109,9 @@ Developer-only controls shown in older images are not included in the public rel
 
 ## Download & installation
 
-**Current public release: [v2.1.1 — Vehicle Tuning Stability Hotfix](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/tag/v2.1.1)**
+**Current public release: [v2.5.0 — Compatibility & Controls Update](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/tag/v2.5.0)**
 
-[Download TCM_v2.1.1_Setup.exe](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/download/v2.1.1/TCM_v2.1.1_Setup.exe)
+[Download TCM_v2.5.0_Setup.exe](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/download/v2.5.0/TCM_v2.5.0_Setup.exe)
 
 1. Close Motor Town completely.
 2. Download the official Windows installer.
@@ -101,7 +120,7 @@ Developer-only controls shown in older images are not included in the public rel
 
 The automated installer includes the required UE4SS components. Existing users can upgrade an installed compatible version directly without uninstalling it. The installer is designed to preserve existing compatible UE4SS files, preferences, logs and unrelated mods.
 
-**Requirements:** Motor Town: Behind the Wheel v0.7.20 Stable, Windows PC. Back up your saves before using gameplay modifications.
+**Requirements:** Motor Town: Behind the Wheel v0.7.21, Windows PC. Back up your saves before using gameplay modifications.
 
 Use the [installation guide](https://getzucked.github.io/TCM-Motor-Town-Essentials/how-to-install-motor-town-mods.html) or [user manual](https://getzucked.github.io/TCM-Motor-Town-Essentials/manual.html) for further help.
 
@@ -120,9 +139,9 @@ Use TCM only where modifications are permitted by the server operator and obtain
 
 TCM uses an **unsigned Windows installer**. Windows SmartScreen or Smart App Control may warn or block it.
 
-The developer reports that the previous v2.1.0 distribution installer passed local Malwarebytes testing. This is a historical result, not an attestation for v2.1.1. A clean scan does not guarantee safety; users should review verification information and make their own decision before installing.
+The developer reports that the previous v2.1.0 distribution installer passed local Malwarebytes testing. This is a historical result, not an attestation for v2.5.0. A clean scan does not guarantee safety; users should review verification information and make their own decision before installing.
 
-Previous v2.0.0 VirusTotal results included detections on the installer and DLL and were submitted for suspected false-positive evaluation. The reports below are historical and do not describe the v2.1.1 installer.
+Previous v2.0.0 VirusTotal results included detections on the installer and DLL and were submitted for suspected false-positive evaluation. The reports below are historical and do not describe the v2.5.0 installer.
 
 - [Historical v2.0.0 installer VirusTotal report](https://www.virustotal.com/gui/file/96afc3303549b140d25fa700afc28432a78afa1f664efcb25f7ac8bba2022bb4)
 - [Historical v2.0.0 DLL VirusTotal report](https://www.virustotal.com/gui/file/7a1dc8600bfeb8c09230988c87626dad517f063db9b94376fdcf5100e4eb3681)
@@ -130,18 +149,18 @@ Previous v2.0.0 VirusTotal results included detections on the installer and DLL 
 
 Nexus Mods quarantine review was pending at the time of this release. Obtain TCM from the official distribution channels.
 
-### Current v2.1.1 Installer SHA-256
+### Current v2.5.0 Installer SHA-256
 
 ```text
-fa57eeb0bef07a0f3cb70dc4c1cd87b1aa015bc6f10c014c4a9599fe585f1b42
+d611b160e1ee38033b9493f42175f089c1a1c0db121c80110ea1affcf8111c96
 ```
 
-This checksum applies to `TCM_v2.1.1_Setup.exe`.
+This checksum applies to `TCM_v2.5.0_Setup.exe`.
 
 To verify a downloaded copy in Windows Command Prompt, run the following from the directory containing the installer:
 
 ```cmd
-certutil -hashfile "TCM_v2.1.1_Setup.exe" SHA256
+certutil -hashfile "TCM_v2.5.0_Setup.exe" SHA256
 ```
 
 A matching SHA-256 verifies the file's identity, not its safety. Do not use modified or unofficially repackaged installers.
@@ -197,6 +216,6 @@ TCM is an independent community modification. It is not affiliated with or endor
 
 **YOUR GAME. YOUR RULES.**
 
-[Official Website](https://getzucked.github.io/TCM-Motor-Town-Essentials/) · [Download TCM](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/tag/v2.1.1) · [Discord](https://discord.gg/MJJ9Yveduk)
+[Official Website](https://getzucked.github.io/TCM-Motor-Town-Essentials/) · [Download TCM](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/tag/v2.5.0) · [Discord](https://discord.gg/MJJ9Yveduk)
 
 </div>

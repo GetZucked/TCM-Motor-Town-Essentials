@@ -5,7 +5,7 @@
 **Less Grinding. More Playing.**  
 **Your Game. Your Rules.**
 
-Last updated: December 21, 2026
+Last updated: December 22, 2026
 
 This roadmap sets out the planned release order for TCM. Our focus is reliable gameplay customization, a polished interface, ease of installation, and meaningful quality-of-life improvements. TCM remains free, with no paywalls or subscriptions.
 
@@ -16,10 +16,10 @@ This roadmap sets out the planned release order for TCM. Our focus is reliable g
 | v2.0.0 | First public release — 68 gameplay and management capabilities | Previous release |
 | v2.0.1 | Instant Construction Hotfix | Previous release |
 | v2.0.2 | Community Quality of Life Update — customization and five interface languages | Released December 19, 2026 — previous release |
-| v2.1.0 | The Essentials Expansion — 83 gameplay and management capabilities | Released December 21, 2026 — retained in v2.1.1 |
-| v2.1.1 | Vehicle Tuning Stability Hotfix — same 83 capabilities | Current public release |
-| v2.5.0 | Full Visual Convergence — remaining visual and compatibility work | Pending stable-build validation; no date committed |
-| v2.5.1 | Player Progression Update — 2 remaining research candidates | Feasibility and testing pending; after v2.5.0 |
+| v2.1.0 | The Essentials Expansion — 83 gameplay and management capabilities | Released December 21, 2026 — previous release |
+| v2.1.1 | Vehicle Tuning Stability Hotfix — same 83 capabilities | Previous public release |
+| v2.5.0 | Compatibility & Controls Update — 84 capabilities | Current public release — December 22, 2026 |
+| v2.5.1 | To be determined | Future milestone; scope not approved |
 | v2.6.0 | To be determined | Future milestone; scope not approved |
 
 ## v2.0.0 — First public release
@@ -154,7 +154,7 @@ Already released customization, navigation and progression work has been removed
 
 ## v2.1.1 — Vehicle Tuning Stability Hotfix
 
-**Status: Current public release.**
+**Status: Previous public release; superseded by v2.5.0.**
 
 - Corrected applied vehicle tuning reverting after heavy impacts, including Big Haul and attached-trailer tuning.
 - Corrected unreadable Apply Theme and Revert Preview buttons in the Minimalist theme.
@@ -163,36 +163,31 @@ Already released customization, navigation and progression work has been removed
 
 [View the v2.1.1 hotfix](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/tag/v2.1.1).
 
-## v2.5.0 — Full Visual Convergence
+## v2.5.0 — Compatibility & Controls Update
 
-**Status: Remaining previously approved visual scope; stable-build compatibility and performance validation pending.**
+**Status: Current public release — December 22, 2026 · Motor Town 0.7.21.**
 
-**Remaining scope**
+**84 distinct gameplay and management capabilities · 23 supported keybind actions · 12 built-in themes plus Custom Theme · 5 interface languages**
 
-- Motor Town 0.7.21 compatibility, subject to final validation on the stable game build.
-- Complete the remaining approved feature illustrations and feature-specific visualization panels toward the original 30-illustration target.
-- Remaining visual presentation and context-sensitive vehicle control refinements not already delivered.
-- Validate existing weather, time and construction behavior and address remaining compatibility regressions as needed.
-- Continued performance optimization, installer maintenance and upgrade validation.
+- Restored Instant Construction compatibility, corrected property valuation and restored Sunny, Rain, Fog and Restore Weather Defaults in supported authority sessions.
+- Added Unlimited Stamina with normal drain restored when disabled.
+- Player movement speed, gravity and character size sliders can be adjusted while enabled.
+- Added a local Keybind Manager for 23 supported actions, including function keys and modifier combinations. Duplicate/reserved shortcuts are checked; bindings are saved locally.
+- Replaced manual XP amount entry with Add 1 Level. Changes are permanent; native level readback verifies the result.
+- Improved in-cab hydraulic motion, independent idle assistance, discovery of supported boom, crane, hook and stabilizer components, and native PTO throttle readback.
+- Retained the v2.1.1 vehicle/hauling collision tune retention and Minimalist theme contrast fixes, existing themes, job teleportation and menu settings.
 
-The previously planned menu customization, language switching, core navigation improvements, theme system, Discord access and manual update checker are already public in v2.0.2 and v2.1.0. They are not advertised as new v2.5.0 deliverables.
+The new feature total is calculated consistently with the prior inventory: 83 existing gameplay and management capabilities plus Unlimited Stamina. The revised XP award is an existing capability, and sliders, shortcut settings, expanded equipment coverage and bug fixes are not counted as new individual gameplay capabilities.
 
-[Historical settings and opacity previews](https://getzucked.github.io/TCM-Motor-Town-Essentials/roadmap.html#v25-menu-settings) are retained with v2.0.2 development history.
+The release was reprioritized from additional visual development to compatibility and requested gameplay controls based on community feedback. The original illustration and animation expansion is no longer a committed milestone. Earlier visual previews remain development history and already released themes and interface features remain supported.
 
-Final compatibility, regression, upgrade and performance checks will take place against stable Motor Town 0.7.21. The remaining approved scope is unchanged apart from work delivered early; there is no fixed v2.5.0 release date. v2.1.1 remains the current public release.
+[View v2.5.0 release](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/tag/v2.5.0) · [Latest release showcase](https://getzucked.github.io/TCM-Motor-Town-Essentials/#community-update).
 
-## v2.5.1 — Player Progression Update
+## v2.5.1 — To Be Determined
 
-**Status: Remaining previously approved research candidates; not release-ready.**
+**Status: Future milestone; no feature scope or release date approved.**
 
-The adjustable XP multiplier and manual XP addition are already available in v2.1.0. They are no longer future features.
-
-**Remaining candidates, subject to native feasibility and successful validation**
-
-- Unlimited Stamina toggle.
-- Vehicle Level Requirement Override.
-
-These candidates have not been included in the public v2.1.0 release. Any further development remains after the visual milestone. Supported session types and limitations will be documented after successful testing. Neither candidate has a confirmed release date or guaranteed implementation. No replacement features have been added.
+TCM v2.5.0 delivers the prioritized stamina, manual progression and control improvements. Further development begins with a fresh roadmap, informed by player feedback, native feasibility, compatibility and validation. Any future scope will be approved before it is advertised.
 
 ## v2.6.0 — To Be Determined
 
@@ -200,10 +195,10 @@ These candidates have not been included in the public v2.1.0 release. Any furthe
 
 ## Roadmap and release policy
 
-- Approved releases have a fixed feature scope and release order. v2.0.2 and v2.1.0 delivered approved work ahead of the original roadmap. Already released features are not repeated as future deliverables; the remaining visual and progression scope stays separate. New gameplay suggestions are evaluated for future releases.
+- Approved releases have a fixed feature scope and release order. v2.0.2 and v2.1.0 delivered approved work ahead of the original roadmap. Already released features are not repeated as future deliverables; v2.5.1 begins with a fresh, uncommitted scope. New gameplay suggestions are evaluated for future releases.
 - A locked feature scope does not freeze development: compatibility, performance, stability, installer maintenance, security and critical bug fixes may continue as the game evolves. Any impact on the roadmap will be explained publicly.
 - Features are not advertised as available until released. Planned features remain subject to technical feasibility and successful testing; any necessary scope change will be documented rather than silently removed or substituted.
-- v2.0.2 was released December 19, 2026 and v2.1.0 was released December 21, 2026. No release date is committed for v2.5.0 until stable Motor Town 0.7.21 is available and validation is complete.
+- v2.0.2 was released December 19, v2.1.0 on December 21 and v2.5.0 on December 22, 2026. No future release date is committed.
 - Multiplayer support is feature-dependent and intended only for authorized sessions where permitted. Session limitations will be documented.
 - Future versions will be added to this roadmap only after their scope is approved. Community suggestions are welcome but are not automatic release commitments.
 
