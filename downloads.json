@@ -1,27 +1,27 @@
 {
-  "version": "v2.1.0",
-  "total": 77,
+  "version": "v2.1.1",
+  "total": 78,
   "included": [
     "github",
     "itch",
     "moddb"
   ],
-  "collected_at": "2026-12-22T04:25:27Z",
+  "collected_at": "2026-12-22T05:24:33Z",
   "platforms": {
     "github": {
       "count": 59,
       "status": "automatic",
-      "updated_at": "2026-12-22T04:25:27Z"
+      "updated_at": "2026-12-22T05:24:33Z"
     },
     "itch": {
       "count": 0,
       "status": "automatic",
-      "updated_at": "2026-12-22T04:25:27Z"
+      "updated_at": "2026-12-22T05:24:33Z"
     },
     "moddb": {
-      "count": 18,
+      "count": 19,
       "status": "automatic",
-      "updated_at": "2026-12-22T04:25:27Z"
+      "updated_at": "2026-12-22T05:24:33Z"
     },
     "nexus": {
       "count": null,
@@ -45,6 +45,10 @@
     "917583846": {
       "name": "TCM_v2.1.0_Setup.exe",
       "count": 13
+    },
+    "919703154": {
+      "name": "TCM_v2.1.1_Setup.exe",
+      "count": 0
     }
   },
   "history": {
@@ -139,7 +143,7 @@
       "complete": true
     },
     "2026-12-21": {
-      "total": 77,
+      "total": 78,
       "included": [
         "github",
         "itch",
@@ -148,7 +152,7 @@
       "counts": {
         "github": 59,
         "itch": 0,
-        "moddb": 18,
+        "moddb": 19,
         "nexus": null
       },
       "complete": true
@@ -158,17 +162,17 @@
     "TCM_v2.0.0_Setup.exe": {
       "count": 5,
       "status": "automatic",
-      "updated_at": "2026-12-22T04:25:27Z"
+      "updated_at": "2026-12-22T05:24:33Z"
     },
     "TCM_v2.0.1_Setup.exe": {
-      "count": 4,
+      "count": 5,
       "status": "automatic",
-      "updated_at": "2026-12-22T04:25:27Z"
+      "updated_at": "2026-12-22T05:24:33Z"
     },
     "TCM_v2.0.2_Setup.exe": {
       "count": 9,
       "status": "automatic",
-      "updated_at": "2026-12-22T04:25:27Z"
+      "updated_at": "2026-12-22T05:24:33Z"
     }
   }
 }
