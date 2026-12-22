@@ -16,7 +16,8 @@ This roadmap sets out the planned release order for TCM. Our focus is reliable g
 | v2.0.0 | First public release — 68 gameplay and management capabilities | Previous release |
 | v2.0.1 | Instant Construction Hotfix | Previous release |
 | v2.0.2 | Community Quality of Life Update — customization and five interface languages | Released December 19, 2026 — previous release |
-| v2.1.0 | The Essentials Expansion — 83 gameplay and management capabilities | Released December 21, 2026 — current public release |
+| v2.1.0 | The Essentials Expansion — 83 gameplay and management capabilities | Released December 21, 2026 — retained in v2.1.1 |
+| v2.1.1 | Vehicle Tuning Stability Hotfix — same 83 capabilities | Current public release |
 | v2.5.0 | Full Visual Convergence — remaining visual and compatibility work | Pending stable-build validation; no date committed |
 | v2.5.1 | Player Progression Update — 2 remaining research candidates | Feasibility and testing pending; after v2.5.0 |
 | v2.6.0 | To be determined | Future milestone; scope not approved |
@@ -120,7 +121,7 @@ v2.0.2 provides additional ways to personalize the interface. These settings are
 
 ## v2.1.0 — The Essentials Expansion
 
-**Status: Released — current public release (December 21, 2026), for Motor Town v0.7.20 Stable.**
+**Status: Released December 21, 2026, for Motor Town v0.7.20 Stable; superseded by the v2.1.1 hotfix.**
 
 **83 gameplay and management capabilities (+15) · 10 main tabs · 33 secondary navigation panels · 12 built-in themes plus Custom Theme · five interface languages**
 
@@ -147,9 +148,20 @@ v2.0.2 provides additional ways to personalize the interface. These settings are
 
 The feature count uses the same capability-based method as v2.0.0. It does not count individual buttons, opposite motion directions, theme choices, presets, repeated equipment instances or interface settings. It is a source inventory, not a guarantee of every vehicle or session being compatible. Bed/ramp support depends on mapped native equipment and has not been validated on every carrier. Job and occupied-vehicle waypoint relocation currently retain Standalone/Host and native authority checks. XP changes are permanent.
 
-[Explore the v2.1.0 showcase](https://getzucked.github.io/TCM-Motor-Town-Essentials/#community-update) · [View current release](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/tag/v2.1.0).
+[Explore the v2.1.0 showcase](https://getzucked.github.io/TCM-Motor-Town-Essentials/#community-update) · [View v2.1.0 release](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/tag/v2.1.0).
 
 Already released customization, navigation and progression work has been removed from the future milestone deliverables. No replacement features have been added.
+
+## v2.1.1 — Vehicle Tuning Stability Hotfix
+
+**Status: Current public release.**
+
+- Corrected applied vehicle tuning reverting after heavy impacts, including Big Haul and attached-trailer tuning.
+- Corrected unreadable Apply Theme and Revert Preview buttons in the Minimalist theme.
+- Vehicle tune retention confirmed on the official dedicated server.
+- No new gameplay capabilities or changes to the approved roadmap.
+
+[View the v2.1.1 hotfix](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/tag/v2.1.1).
 
 ## v2.5.0 — Full Visual Convergence
 
@@ -167,7 +179,7 @@ The previously planned menu customization, language switching, core navigation i
 
 [Historical settings and opacity previews](https://getzucked.github.io/TCM-Motor-Town-Essentials/roadmap.html#v25-menu-settings) are retained with v2.0.2 development history.
 
-Final compatibility, regression, upgrade and performance checks will take place against stable Motor Town 0.7.21. The remaining approved scope is unchanged apart from work delivered early; there is no fixed v2.5.0 release date. v2.1.0 remains the current public release.
+Final compatibility, regression, upgrade and performance checks will take place against stable Motor Town 0.7.21. The remaining approved scope is unchanged apart from work delivered early; there is no fixed v2.5.0 release date. v2.1.1 remains the current public release.
 
 ## v2.5.1 — Player Progression Update
 
