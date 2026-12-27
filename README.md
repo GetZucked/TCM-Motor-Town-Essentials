@@ -10,13 +10,17 @@
 
 **84 Gameplay Features · 12 Themes + Custom Themes · 5 Languages**
 
-[![Latest release](https://img.shields.io/github/v/release/GetZucked/TCM-Motor-Town-Essentials?style=for-the-badge&color=9333EA&label=Latest%20Release)](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/latest)
-[![GitHub downloads](https://img.shields.io/github/downloads/GetZucked/TCM-Motor-Town-Essentials/total?style=for-the-badge&color=EC4899&label=GitHub%20Downloads)](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases)
-[![Free Forever](https://img.shields.io/badge/Free-Forever-06B6D4?style=for-the-badge)](https://getzucked.github.io/TCM-Motor-Town-Essentials/)
+<p align="center">
+  <a href="https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/latest"><img src="images/readme-badges/latest-release.png" alt="Latest release" width="174" height="28"></a>
+  <a href="https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases"><img src="images/readme-badges/github-downloads.png" alt="GitHub downloads" width="156" height="28"></a>
+  <a href="https://getzucked.github.io/TCM-Motor-Town-Essentials/"><img src="images/readme-badges/free-forever.png" alt="Free Forever" width="116" height="28"></a>
+</p>
 
-[![Download TCM v2.5.2](https://img.shields.io/badge/Download-TCM%20v2.5.2-9333EA?style=for-the-badge&logo=github&logoColor=white)](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/download/v2.5.2/TCM_v2.5.2_Setup.exe)
-[![Official Website](https://img.shields.io/badge/Official-Website-06B6D4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://getzucked.github.io/TCM-Motor-Town-Essentials/)
-[![Discord](https://img.shields.io/badge/Join-Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/MJJ9Yveduk)
+<p align="center">
+  <a href="https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/download/v2.5.2/TCM_v2.5.2_Setup.exe"><img src="images/readme-badges/download-tcm.png" alt="Download TCM v2.5.2" width="173" height="28"></a>
+  <a href="https://getzucked.github.io/TCM-Motor-Town-Essentials/"><img src="images/readme-badges/official-website.png" alt="Official Website" width="140" height="28"></a>
+  <a href="https://discord.gg/MJJ9Yveduk"><img src="images/readme-badges/discord.png" alt="Discord" width="113" height="28"></a>
+</p>
 
 **100% Free · No advertisements · No subscriptions · No premium features**
 
