@@ -10,13 +10,12 @@ REPO = 'GetZucked/TCM-Motor-Town-Essentials'
 API = 'https://api.github.com/repos/' + REPO
 BRANCH = 'tcm-download-stats'
 DATA_PATH = 'downloads.json'
-ITCH_URL = 'https://getzucked134.itch.io/tcm-motor-town-essentials'
 MODDB_PROJECT_URL = 'https://www.moddb.com/mods/tommys-custom-menu-motor-town-essentials'
 MODDB_DOWNLOAD_PATH = urlsplit(MODDB_PROJECT_URL).path + '/downloads'
 MODDB_AGENT = 'TCM-download-stats/1.1'
 MODDB_SCOPE = 'project_total'
 TZ = ZoneInfo('America/Chicago')
-KEYS = ('github', 'itch', 'moddb', 'nexus')
+KEYS = ('github', 'moddb', 'nexus')  # itch.io retired; historical records remain untouched
 ASSET = re.compile(r'tcm.*(?:installer|setup).*\.(?:exe|zip|7z)$', re.I)
 
 def stamp(now):
@@ -61,15 +60,6 @@ def github_counts(token, old_assets):
     latest = max(stable,key=lambda r:r.get('published_at') or '')['tag_name'] if stable else None
     return sum(count(a['count']) for a in assets.values()), assets, latest
 
-def itch_count(token):
-    if not token: raise ValueError('missing itch.io key')
-    response = request('https://api.itch.io/profile/games',token)
-    if response.get('errors'): raise ValueError('itch.io API error')
-    def identity(url):
-        p=urlsplit(url); return (p.netloc.lower(),p.path.rstrip('/'))
-    games=[g for g in response['games'] if identity(g.get('url','')) == identity(ITCH_URL)]
-    if len(games)!=1 or not games[0].get('published'): raise ValueError('published TCM project not found')
-    return count(games[0]['downloads_count'])
 
 class ModDBProjectCounter(HTMLParser):
     """Read only the official project's Download button, not visits or file counts."""
@@ -189,7 +179,7 @@ def fail(data,key):
     d=data['platforms'][key]
     d['status']='stale' if d['count'] is not None else 'unavailable'
 
-def update(previous,now,gh_token,itch_token,manual):
+def update(previous,now,gh_token,manual):
     data=copy.deepcopy(previous)
     try:
         total, assets, version = github_counts(gh_token,data.get('github_assets',{}))
@@ -198,9 +188,6 @@ def update(previous,now,gh_token,itch_token,manual):
         mark(data,'github',total,now,'automatic')
     except Exception as e:
         print('GitHub collection failed:', type(e).__name__); fail(data,'github')
-    try: mark(data,'itch',itch_count(itch_token),now,'automatic')
-    except Exception as e:
-        print('itch.io collection failed:',type(e).__name__); fail(data,'itch')
     try:
         total = moddb_project_count()
         # Replace the old partial per-file total, never add the entire project count to it.
@@ -229,7 +216,7 @@ def update(previous,now,gh_token,itch_token,manual):
             if not re.fullmatch(r'[0-9]{1,12}',value): raise ValueError('Manual count must be a nonnegative integer')
             mark(data,key,int(value),now,'manual')
     data['collected_at']=stamp(now)
-    data['total']=sum(x['count'] for x in data['platforms'].values() if x['count'] is not None)
+    data['total']=sum(data['platforms'][k]['count'] for k in KEYS if data['platforms'][k]['count'] is not None)
     data['included']=[key for key in KEYS if data['platforms'][key]['count'] is not None]
     day=now.astimezone(TZ).date().isoformat()
     # Store closing observed daily counts. Comparisons only when source coverage matches;
@@ -252,13 +239,13 @@ def main():
     except urllib.error.HTTPError as e:
         if e.code!=404: raise
         previous=json.loads(Path('downloads.json').read_text(encoding='utf-8'))
-    data=update(previous,dt.datetime.now(dt.timezone.utc),token,os.environ.get('ITCH_API_KEY',''),{'nexus':os.environ.get('NEXUS_TOTAL','')})
+    data=update(previous,dt.datetime.now(dt.timezone.utc),token,{'nexus':os.environ.get('NEXUS_TOTAL','')})
     payload={'message':'Update TCM download statistics','branch':BRANCH,'content':base64.b64encode((json.dumps(data,indent=2)+'\n').encode()).decode()}
     if sha: payload['sha']=sha
     request(f'{API}/contents/{DATA_PATH}',token,'PUT',payload)
     print('Platform counts:', ', '.join(f"{k}={data['platforms'][k]['count']} ({data['platforms'][k]['status']})" for k in KEYS))
     print('Published aggregate:',data['total'], '| sources:', ', '.join(data['included']))
-    if any(data['platforms'][k]['status'] in ('stale','unavailable') for k in ('github','itch','moddb')):
+    if any(data['platforms'][k]['status'] in ('stale','unavailable') for k in ('github','moddb')):
         print('::warning::One or more automatic sources failed. Last known counts retained; check source access and project URL.')
 
 if __name__=='__main__': main()

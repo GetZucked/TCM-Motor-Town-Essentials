@@ -1,6 +1,6 @@
 (()=>{
 'use strict';
-const $=id=>document.getElementById(id), keys=['github','itch','moddb','nexus'];
+const $=id=>document.getElementById(id), keys=['github','moddb','nexus'];
 const url='https://raw.githubusercontent.com/GetZucked/TCM-Motor-Town-Essentials/tcm-download-stats/downloads.json';
 const fmt=n=>Number(n).toLocaleString('en-US');
 const valid=n=>Number.isSafeInteger(n)&&n>=0;
@@ -12,7 +12,8 @@ function render(d,offline=false){
  const included=keys.filter(k=>valid(d.platforms[k].count));const total=included.reduce((s,k)=>s+d.platforms[k].count,0);animate(total); // The homepage release label belongs to its download link and checksum, not the statistics snapshot.
  for(const k of keys){const s=d.platforms[k];$('tcm-'+k).textContent=valid(s.count)?fmt(s.count):'—';const age=s.updated_at?new Date(s.updated_at):null;let status=({automatic:'Automatic',manual:'Manual',pending:'Pending approval',reported:'Last reported',stale:'Last known · stale',unavailable:'Not connected'})[s.status]||'Unknown';if(s.status==='automatic'&&age&&Date.now()-age.getTime()>90*60000)status='Last known · delayed';if(s.status==='manual'&&age)status+=' · '+age.toLocaleDateString('en-US',{timeZone:'America/Chicago',month:'short',day:'numeric'});$('tcm-'+k+'-status').textContent=status;}
  const goals=[25,50,100,250,500,1000,2500,5000,10000,25000,50000,100000];const goal=goals.find(g=>g>total)||Math.ceil((total+1)/100000)*100000;$('tcm-goal').textContent=fmt(goal)+' downloads';$('tcm-bar').style.width=Math.min(100,total/goal*100)+'%';$('tcm-remaining').textContent=fmt(goal-total)+' until next milestone';
- const samePlatforms=r=>r&&Array.isArray(r.included)&&r.included.join(',')===included.join(',');
+ // Retired itch.io at zero; accept its zero-valued historical rows without changing stored totals.
+ const samePlatforms=r=>r&&Array.isArray(r.included)&&(!r.included.includes('itch')||r.counts?.itch===0)&&r.included.filter(k=>k!=='itch').join(',')===included.join(',');
  const same=r=>samePlatforms(r)&&r.complete;
  // ModDB's December 28 migration retained the older observed totals but marked
  // their coverage incomplete. Display them in the historical graph, while
@@ -25,7 +26,7 @@ function render(d,offline=false){
  change('tcm-today',1);change('tcm-week',7);
  const points=history.filter(([,r])=>chartable(r)).slice(-30);const svg=$('tcm-chart');svg.replaceChildren();if(points.length>=2){const vals=points.map(([,r])=>r.total), min=Math.min(...vals),max=Math.max(...vals),range=Math.max(1,max-min);const coords=vals.map((v,i)=>[10+i*580/(vals.length-1),85-(v-min)*70/range]);const line=document.createElementNS('http://www.w3.org/2000/svg','polyline');line.setAttribute('points',coords.map(p=>p.join(',')).join(' '));line.setAttribute('fill','none');line.setAttribute('stroke','#b98bff');line.setAttribute('stroke-width','3');line.setAttribute('vector-effect','non-scaling-stroke');svg.append(line);svg.hidden=false;$('tcm-history-note').textContent=points[0][0]+' → '+points.at(-1)[0]+' · '+fmt(vals[0])+' → '+fmt(vals.at(-1))+' downloads'+(points.some(([,r])=>legacy(r))?' · Earlier ModDB readings were partial; project-wide coverage corrected December 28.':'');}else{svg.hidden=true;$('tcm-history-note').textContent='History begins with the first successful collection. Daily and 7-day changes appear when comparable baselines exist.';}
  $('tcm-updated').textContent=current?'Last collection: '+current.toLocaleString('en-US',{timeZone:'America/Chicago',timeZoneName:'short'})+(offline?' · cached':''):'Initial reported count · automatic collection not yet available';
- $('stats-note').textContent=(included.length<4?'Partial total · unconnected or pending sources excluded. ':'')+'Platform-reported downloads, not unique players or verified installations. Manual counts may lag; corrections can lower totals.';
+ $('stats-note').textContent=(included.length<keys.length?'Partial total · unconnected or pending sources excluded. ':'')+'Platform-reported downloads, not unique players or verified installations. Manual counts may lag; corrections can lower totals.';
  last=d;try{localStorage.setItem('tcm-download-counter-v1',JSON.stringify(d));}catch{}
 }
 // Compare publication timestamps, not download counts: legitimate corrections may reduce totals.

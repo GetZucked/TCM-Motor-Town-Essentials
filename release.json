@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "version": "2.5.2",
+  "tag": "v2.5.2",
+  "title": "Adaptive Compatibility Hotfix",
+  "game_version": "0.7.21 (Build 1194)",
+  "installer": "TCM_v2.5.2_Setup.exe",
+  "sha256": "4775e3c1bfb84bddb13385ae68d4cced7ce9145964c447f515de85040b44886d",
+  "download_url": "https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/download/v2.5.2/TCM_v2.5.2_Setup.exe",
+  "release_url": "https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/tag/v2.5.2",
+  "changes": [
+    "Restored Unlimited Stamina, weather and time controls following the Motor Town hotfix.",
+    "Added adaptive native-function resolution with signature validation to reduce reliance on fixed executable addresses.",
+    "Instant Construction is covered by the resolver; its native signature was validated.",
+    "Retained existing controls, themes, keybinds, preferences and feature-specific multiplayer compatibility.",
+    "Future minor game updates may remain compatible where native routines still match; major changes may require another TCM update."
+  ],
+  "banner_version": "v2.5.2",
+  "channel": "stable",
+  "released_on": "2026-12-27"
+}

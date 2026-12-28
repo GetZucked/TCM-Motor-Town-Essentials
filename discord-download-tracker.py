@@ -9,8 +9,8 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
-KEYS = ('github', 'itch', 'moddb', 'nexus')
-LABELS = ('GitHub', 'itch.io', 'ModDB', 'Nexus Mods')
+KEYS = ('github', 'moddb', 'nexus')
+LABELS = ('GitHub', 'ModDB', 'Nexus Mods')
 GOALS = (25, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000)
 SITE = 'https://getzucked.github.io/TCM-Motor-Town-Essentials/'
 STATUS = {'automatic': 'Automatic', 'manual': 'Manual', 'pending': 'Pending approval',
@@ -70,7 +70,7 @@ def snapshot(d):
     day = stamp.astimezone(ZoneInfo('America/Chicago')).date()
     def growth(days):
         baseline = d.get('history', {}).get(str(day - timedelta(days=days)), {})
-        if usable and baseline.get('complete') and baseline.get('included') == included and valid(baseline.get('total')):
+        if usable and baseline.get('complete') and isinstance(baseline.get('included'), list) and ('itch' not in baseline['included'] or baseline.get('counts', {}).get('itch') == 0) and [k for k in baseline['included'] if k != 'itch'] == included and valid(baseline.get('total')):
             return f"{total - baseline['total']:+,}"
         return '—'
     return platforms, included, total, stamp, usable, growth(1), growth(7)

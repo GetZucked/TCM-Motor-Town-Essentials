@@ -28,6 +28,8 @@
 
 ---
 
+<!-- TCM-CURRENT-RELEASE:BEGIN -->
+
 ## Now available — v2.5.2: Adaptive Compatibility Hotfix
 
 **Released December 27, 2026 · Motor Town 0.7.21 (Build 1194) · Windows PC**
@@ -39,6 +41,8 @@
 - Future minor game updates may remain compatible when their native routines still match; major changes may require another TCM update.
 
 **[Read the v2.5.2 release notes](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/tag/v2.5.2)** · **[Download the latest installer](https://github.com/GetZucked/TCM-Motor-Town-Essentials/releases/download/v2.5.2/TCM_v2.5.2_Setup.exe)**
+
+<!-- TCM-CURRENT-RELEASE:END -->
 
 ### v2.5.1 — Vehicle Recovery & Protection Update (previous release)
 
@@ -207,7 +211,7 @@ The [official development roadmap](https://getzucked.github.io/TCM-Motor-Town-Es
 | Development roadmap | [Official roadmap](https://getzucked.github.io/TCM-Motor-Town-Essentials/roadmap.html) |
 | Discord | [Official community and support](https://discord.gg/MJJ9Yveduk) |
 | ModDB | [Official project files](https://www.moddb.com/mods/tommys-custom-menu-motor-town-essentials/downloads) |
-| itch.io | [Official project page](https://getzucked134.itch.io/tcm-motor-town-essentials) |
+| itch.io | [Passive project listing](https://getzucked134.itch.io/tcm-motor-town-essentials) · use official website for the latest installer |
 | Nexus Mods | [Project listing](https://www.nexusmods.com/motortownbehindthewheel/mods/253) |
 | YouTube | [GetZucked](https://www.youtube.com/@GetZucked134) |
 | Facebook | [GetZuckedDev](https://www.facebook.com/GetZuckedDev/) |
