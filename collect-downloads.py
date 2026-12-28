@@ -11,13 +11,10 @@ API = 'https://api.github.com/repos/' + REPO
 BRANCH = 'tcm-download-stats'
 DATA_PATH = 'downloads.json'
 ITCH_URL = 'https://getzucked134.itch.io/tcm-motor-town-essentials'
-MODDB_FILES = {
-    'TCM_v2.0.0_Setup.exe': 'https://www.moddb.com/mods/tommys-custom-menu-motor-town-essentials/downloads/tcm-v200-official-public-release-installer',
-    'TCM_v2.0.1_Setup.exe': 'https://www.moddb.com/mods/tommys-custom-menu-motor-town-essentials/downloads/tcm-v2-0-1-setup',
-    'TCM_v2.0.2_Setup.exe': 'https://www.moddb.com/mods/tommys-custom-menu-motor-town-essentials/downloads/tcm-v2-0-2-setup',
-}
-MODDB_LEGACY_FILE = 'TCM_v2.0.0_Setup.exe'
+MODDB_PROJECT_URL = 'https://www.moddb.com/mods/tommys-custom-menu-motor-town-essentials'
+MODDB_DOWNLOAD_PATH = urlsplit(MODDB_PROJECT_URL).path + '/downloads'
 MODDB_AGENT = 'TCM-download-stats/1.1'
+MODDB_SCOPE = 'project_total'
 TZ = ZoneInfo('America/Chicago')
 KEYS = ('github', 'itch', 'moddb', 'nexus')
 ASSET = re.compile(r'tcm.*(?:installer|setup).*\.(?:exe|zip|7z)$', re.I)
@@ -74,31 +71,83 @@ def itch_count(token):
     if len(games)!=1 or not games[0].get('published'): raise ValueError('published TCM project not found')
     return count(games[0]['downloads_count'])
 
-class PageText(HTMLParser):
+class ModDBProjectCounter(HTMLParser):
+    """Read only the official project's Download button, not visits or file counts."""
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.parts = []
+        self.active = False
+        self.field = None
+        self.span_depth = 0
+        self.fields = {}
+        self.counters = []
         self.hidden = 0
-    def handle_starttag(self, tag, attrs):
-        if tag in ('script','style','template'): self.hidden += 1
-    def handle_endtag(self, tag):
-        if tag in ('script','style','template') and self.hidden: self.hidden -= 1
-    def handle_data(self, data):
-        if not self.hidden: self.parts.append(data)
 
-def parse_moddb_count(html, filename):
-    parser = PageText(); parser.feed(html); parser.close()
-    text = ' '.join(' '.join(parser.parts).split())
-    # Require the named installer and the specific Downloads metadata field.
-    # Do not mistake today's count, views, or the site-wide totals for lifetime downloads.
-    field = re.search(r'\bFilename\s+' + re.escape(filename) + r'(?=\s|$)(.{0,1500}?)\bDownloads\s+([0-9][0-9,]*)(?:\s*\(\s*([0-9][0-9,]*)\s+today\s*\)|(?=\s+(?:MD5 Hash|Embed Button|Embed Widget|Description)\b))', text, re.I)
-    if not field: raise ValueError('ModDB installer download metadata unavailable')
-    def integer(s):
-        if not re.fullmatch(r'(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)', s): raise ValueError('invalid ModDB count')
-        return count(int(s.replace(',', '')))
-    total = integer(field.group(2))
-    today = integer(field.group(3)) if field.group(3) is not None else 0
-    if today > total: raise ValueError('inconsistent ModDB count')
+    def handle_starttag(self, tag, attrs):
+        if tag in ('script', 'style', 'template'):
+            self.hidden += 1
+            return
+        if self.hidden:
+            return
+        attrs = dict(attrs)
+        classes = set((attrs.get('class') or '').split())
+        if tag == 'a':
+            # Relative or absolute canonical project-download URL; exclude individual file links.
+            self.active = False
+            self.field = None
+            self.span_depth = 0
+            href = urlsplit(attrs.get('href') or '')
+            if ('downloadautotoggle' in classes
+                    and href.scheme in ('', 'https')
+                    and href.netloc in ('', 'www.moddb.com', 'moddb.com')
+                    and href.path.rstrip('/') == MODDB_DOWNLOAD_PATH
+                    and not href.query and not href.fragment):
+                self.active = True
+                self.fields = {'buttoncount': [], 'buttontext': []}
+        elif self.active and tag == 'span':
+            if self.field:
+                self.span_depth += 1
+            else:
+                matched = classes & self.fields.keys()
+                if len(matched) == 1:
+                    self.field = matched.pop()
+                    self.span_depth = 1
+
+    def handle_endtag(self, tag):
+        if tag in ('script', 'style', 'template'):
+            if self.hidden: self.hidden -= 1
+            return
+        if self.hidden or not self.active:
+            return
+        if tag == 'span' and self.field:
+            self.span_depth -= 1
+            if not self.span_depth: self.field = None
+        elif tag == 'a':
+            label = ' '.join(''.join(self.fields['buttontext']).split())
+            value = ''.join(self.fields['buttoncount']).strip()
+            if label.casefold() == 'download':
+                self.counters.append(value)
+            self.active = False
+            self.field = None
+            self.span_depth = 0
+
+    def handle_data(self, data):
+        if self.active and self.field and not self.hidden:
+            self.fields[self.field].append(data)
+
+def parse_moddb_project_count(html):
+    parser = ModDBProjectCounter()
+    parser.feed(html)
+    parser.close()
+    # Never infer a count from a missing or ambiguous button or from abbreviated values.
+    values = parser.counters
+    if not values or any(not re.fullmatch(r'(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)', x) for x in values):
+        raise ValueError('ModDB project download metadata unavailable')
+    totals = {count(int(x.replace(',', ''))) for x in values}
+    if len(totals) != 1:
+        raise ValueError('ambiguous ModDB project download count')
+    total = totals.pop()
+    if total > 9007199254740991:
+        raise ValueError('invalid ModDB project count')
     return total
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -115,50 +164,23 @@ def moddb_read(url):
         if len(raw)>2_000_000: raise ValueError('ModDB response too large')
         return raw.decode(resp.headers.get_content_charset() or 'utf-8', errors='replace')
 
-def moddb_counts(previous, now):
-    # The v2.0.0 collector stored only the platform total, and tracked one file.
-    # Migrate that real last-known count once; never assume the new file has zero downloads.
-    files = copy.deepcopy(previous.get('moddb_files') or {})
-    legacy = previous['platforms']['moddb']
-    if not files and legacy.get('count') is not None:
-        files[MODDB_LEGACY_FILE] = {
-            'count': count(legacy['count']), 'status': 'stale',
-            'updated_at': legacy.get('updated_at'),
-        }
-    for filename in MODDB_FILES:
-        files.setdefault(filename, {'count': None, 'status': 'unavailable', 'updated_at': None})
-    def stale(filename):
-        record = files[filename]
-        record['status'] = 'stale' if record['count'] is not None else 'unavailable'
+def moddb_project_count():
+    # One project read per run, regardless of the number of releases.
     robots = RobotFileParser()
     try:
-        try: robots.parse(moddb_read('https://www.moddb.com/robots.txt').splitlines())
-        except urllib.error.HTTPError as e:
-            if e.code != 404: raise
-            robots.parse([])
-        delay = float(robots.crawl_delay(MODDB_AGENT) or 0)
-        rate = robots.request_rate(MODDB_AGENT)
-        if rate and rate.requests > 0: delay = max(delay, rate.seconds / rate.requests)
-        if delay > 60:
-            raise ValueError('ModDB crawl delay exceeds safe workflow budget')
-    except Exception as e:
-        print('ModDB access check failed:', type(e).__name__)
-        for filename in MODDB_FILES: stale(filename)
-        return files
-    for i, (filename, url) in enumerate(MODDB_FILES.items()):
-        try:
-            if not robots.can_fetch(MODDB_AGENT,url):
-                raise ValueError('ModDB robots.txt disallows metadata collection')
-            if delay or i: time.sleep(max(delay, 1 if i else 0))
-            files[filename] = {'count':parse_moddb_count(moddb_read(url),filename),
-                               'status':'automatic','updated_at':stamp(now)}
-        except Exception as e:
-            print('ModDB collection failed for', filename, ':', type(e).__name__)
-            stale(filename)
-    # Retain any previously observed listings, even if later removed from the configured list.
-    for filename in files.keys() - MODDB_FILES.keys(): stale(filename)
-    return files
-
+        robots.parse(moddb_read('https://www.moddb.com/robots.txt').splitlines())
+    except urllib.error.HTTPError as e:
+        if e.code != 404: raise
+        robots.parse([])
+    if not robots.can_fetch(MODDB_AGENT, MODDB_PROJECT_URL):
+        raise ValueError('ModDB robots.txt disallows project metadata collection')
+    delay = float(robots.crawl_delay(MODDB_AGENT) or 0)
+    rate = robots.request_rate(MODDB_AGENT)
+    if rate and rate.requests > 0: delay = max(delay, rate.seconds / rate.requests)
+    if delay > 60:
+        raise ValueError('ModDB crawl delay exceeds safe workflow budget')
+    if delay: time.sleep(delay)
+    return parse_moddb_project_count(moddb_read(MODDB_PROJECT_URL))
 
 def mark(data,key,value,now,status):
     data['platforms'][key]={'count':count(value),'status':status,'updated_at':stamp(now)}
@@ -180,20 +202,27 @@ def update(previous,now,gh_token,itch_token,manual):
     except Exception as e:
         print('itch.io collection failed:',type(e).__name__); fail(data,'itch')
     try:
-        files = moddb_counts(data,now)
-        data['moddb_files'] = files
-        known = [count(record['count']) for record in files.values() if record['count'] is not None]
-        if known and all(record['status']=='automatic' for record in files.values()):
-            mark(data,'moddb',sum(known),now,'automatic')
-        elif known:
-            # Publish successful per-file increments while retaining any last-known counts.
-            # Do not claim the aggregate is fresh or complete until all listings report.
-            data['platforms']['moddb']['count'] = sum(known)
-            data['platforms']['moddb']['status'] = 'stale'
-        else:
-            fail(data,'moddb')
+        total = moddb_project_count()
+        # Replace the old partial per-file total, never add the entire project count to it.
+        # Keep the old moddb_files data and historical numbers for auditability.
+        if data.get('moddb_collection', {}).get('scope') != MODDB_SCOPE:
+            # The old coverage is not comparable to the newly complete ModDB project.
+            # Preserve all old daily totals, but prevent the catch-up from being
+            # reported as new daily/weekly growth by the existing website and Discord code.
+            for row in data.get('history', {}).values():
+                if 'moddb' in row.get('included', []):
+                    row['complete'] = False
+                    row.setdefault('moddb_scope', 'legacy_installer_subset')
+            data['moddb_collection'] = {
+                'scope': MODDB_SCOPE, 'source': MODDB_PROJECT_URL,
+                'migrated_at': stamp(now),
+                'previous_partial_count': data['platforms']['moddb'].get('count')
+            }
+            print('ModDB collection migrated from installer subset to project total.')
+        mark(data,'moddb',total,now,'automatic')
+        print('ModDB project total:', total)
     except Exception as e:
-        print('ModDB collection failed:',type(e).__name__); fail(data,'moddb')
+        print('ModDB project collection failed:',type(e).__name__); fail(data,'moddb')
     for key in ('nexus',):
         value=manual.get(key,'').strip()
         if value:
@@ -205,7 +234,8 @@ def update(previous,now,gh_token,itch_token,manual):
     day=now.astimezone(TZ).date().isoformat()
     # Store closing observed daily counts. Comparisons only when source coverage matches;
     # activating a new source must not masquerade as today's new downloads.
-    data.setdefault('history',{})[day]={'total':data['total'],'included':data['included'],'counts':{k:data['platforms'][k]['count'] for k in KEYS},'complete':all(data['platforms'][k]['status']!='stale' for k in data['included'])}
+    data.setdefault('history',{})[day]={'total':data['total'],'included':data['included'],'counts':{k:data['platforms'][k]['count'] for k in KEYS},'complete':all(data['platforms'][k]['status']!='stale' for k in data['included']),
+                                       'moddb_scope':data.get('moddb_collection',{}).get('scope','legacy_installer_subset')}
     return data
 
 def main():
