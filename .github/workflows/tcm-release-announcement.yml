@@ -1,0 +1,28 @@
+name: TCM release announcement
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Approved published TCM release tag
+        type: string
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: tcm-release-announcement-${{ inputs.tag }}
+  cancel-in-progress: false
+jobs:
+  announce:
+    if: github.repository == 'GetZucked/TCM-Motor-Town-Essentials' && github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify live release and announce once
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISCORD_RELEASE_WEBHOOK_URL: ${{ secrets.DISCORD_RELEASE_WEBHOOK_URL }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: python3 announce_tcm_release.py
