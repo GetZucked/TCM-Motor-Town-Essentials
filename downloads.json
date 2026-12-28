@@ -1,16 +1,16 @@
 {
   "version": "v2.5.2",
-  "total": 153,
+  "total": 154,
   "included": [
     "github",
     "moddb"
   ],
-  "collected_at": "2026-12-28T18:49:58Z",
+  "collected_at": "2026-12-28T19:33:46Z",
   "platforms": {
     "github": {
-      "count": 111,
+      "count": 112,
       "status": "automatic",
-      "updated_at": "2026-12-28T18:49:58Z"
+      "updated_at": "2026-12-28T19:33:46Z"
     },
     "itch": {
       "count": 0,
@@ -20,7 +20,7 @@
     "moddb": {
       "count": 42,
       "status": "automatic",
-      "updated_at": "2026-12-28T18:49:58Z"
+      "updated_at": "2026-12-28T19:33:46Z"
     },
     "nexus": {
       "count": null,
@@ -59,7 +59,7 @@
     },
     "953963224": {
       "name": "TCM_v2.5.2_Setup.exe",
-      "count": 7
+      "count": 8
     }
   },
   "history": {
@@ -272,13 +272,13 @@
       "moddb_scope": "legacy_installer_subset"
     },
     "2026-12-28": {
-      "total": 153,
+      "total": 154,
       "included": [
         "github",
         "moddb"
       ],
       "counts": {
-        "github": 111,
+        "github": 112,
         "moddb": 42,
         "nexus": null
       },
