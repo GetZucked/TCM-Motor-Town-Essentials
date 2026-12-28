@@ -2,6 +2,7 @@
 'use strict';
 const $=id=>document.getElementById(id), keys=['github','moddb','nexus'];
 const url='https://raw.githubusercontent.com/GetZucked/TCM-Motor-Town-Essentials/tcm-download-stats/downloads.json';
+const migration={"timestamp":"2026-12-28T08:34:20Z","day":"2026-12-28","first":{"total":151,"included":["github","itch","moddb"],"counts":{"github":110,"itch":0,"moddb":41,"nexus":null},"complete":true,"moddb_scope":"project_total"},"legacy_github":{"2026-12-15":17,"2026-12-16":21,"2026-12-17":30,"2026-12-18":33,"2026-12-19":44,"2026-12-20":45,"2026-12-21":59,"2026-12-22":73,"2026-12-23":82,"2026-12-24":87,"2026-12-25":98,"2026-12-26":103,"2026-12-27":110},"commit":"d07c1042f4978d6cba0d78962b3abbeeb6d84a82"};
 const fmt=n=>Number(n).toLocaleString('en-US');
 const valid=n=>Number.isSafeInteger(n)&&n>=0;
 const dateKey=d=>{const parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d).map(x=>[x.type,x.value]));return `${parts.year}-${parts.month}-${parts.day}`;};
@@ -21,11 +22,30 @@ function render(d,offline=false){
  const legacy=r=>r?.moddb_scope==='legacy_installer_subset';
  const chartable=r=>samePlatforms(r)&&valid(r.total)&&(r.complete||legacy(r));
  const history=Object.entries(d.history||{}).sort((a,b)=>a[0].localeCompare(b[0]));const current=d.collected_at?new Date(d.collected_at):null;const today=current?dateKey(current):null;const before=days=>{if(!today)return null;const date=new Date(today+'T12:00:00Z');date.setUTCDate(date.getUTCDate()-days);const target=date.toISOString().slice(0,10);return d.history?.[target];};
- const usable=!offline&&included.length>0&&included.every(k=>d.platforms[k].status!=='stale')&&current&&Date.now()-current.getTime()<90*60000;
- function change(id,days){const b=before(days);const n=usable&&same(b)?total-b.total:null;$(id).textContent=n===null?'—':(n>=0?'+':'')+fmt(n);}
+ // Preserve the last measured changes even during GitHub Actions delays. A stale
+ // snapshot is labelled as such rather than silently losing all growth figures.
+ const fresh=!offline&&included.every(k=>d.platforms[k].status!=='stale')&&current&&Date.now()-current.getTime()<90*60000&&Date.now()-current.getTime()>=-5*60000;
+ const matchingMigration=d.moddb_collection?.scope==='project_total'&&d.moddb_collection?.migrated_at===migration.timestamp;
+ const currentDate=dateKey(new Date());
+ function change(id,days){
+  const b=before(days), target=(()=>{if(!today)return null;const date=new Date(today+'T12:00:00Z');date.setUTCDate(date.getUTCDate()-days);return date.toISOString().slice(0,10);})();
+  let n=null,label=days===1?'Today (since previous daily reading)':'7-day change';
+  if(included.length>0&&same(b)&&!legacy(b)&&valid(b.total)){n=total-b.total;}
+  else if(matchingMigration&&days===1&&today===migration.day&&migration.first&&samePlatforms(migration.first)&&valid(migration.first.total)){
+    n=total-migration.first.total;label='Today (since ModDB correction)';
+  }else if(matchingMigration&&target&&valid(migration.legacy_github?.[target])&&included.includes('github')){
+    n=d.platforms.github.count-migration.legacy_github[target];
+    label=days===1?'Today (GitHub only)':'7-day change (GitHub only)';
+  }
+  if(today&&today!==currentDate){label=label.replace('Today','Daily change')+' · '+today;}
+  else if(!fresh&&n!==null)label+=' · last reading';
+  if(n===null)label+=' · awaiting comparable readings';
+  $(id).textContent=n===null?'—':(n>=0?'+':'')+fmt(n);
+  $(id+'-label').textContent=label;
+ }
  change('tcm-today',1);change('tcm-week',7);
  const points=history.filter(([,r])=>chartable(r)).slice(-30);const svg=$('tcm-chart');svg.replaceChildren();if(points.length>=2){const vals=points.map(([,r])=>r.total), min=Math.min(...vals),max=Math.max(...vals),range=Math.max(1,max-min);const coords=vals.map((v,i)=>[10+i*580/(vals.length-1),85-(v-min)*70/range]);const line=document.createElementNS('http://www.w3.org/2000/svg','polyline');line.setAttribute('points',coords.map(p=>p.join(',')).join(' '));line.setAttribute('fill','none');line.setAttribute('stroke','#b98bff');line.setAttribute('stroke-width','3');line.setAttribute('vector-effect','non-scaling-stroke');svg.append(line);svg.hidden=false;$('tcm-history-note').textContent=points[0][0]+' → '+points.at(-1)[0]+' · '+fmt(vals[0])+' → '+fmt(vals.at(-1))+' downloads'+(points.some(([,r])=>legacy(r))?' · Earlier ModDB readings were partial; project-wide coverage corrected December 28.':'');}else{svg.hidden=true;$('tcm-history-note').textContent='History begins with the first successful collection. Daily and 7-day changes appear when comparable baselines exist.';}
- $('tcm-updated').textContent=current?'Last collection: '+current.toLocaleString('en-US',{timeZone:'America/Chicago',timeZoneName:'short'})+(offline?' · cached':''):'Initial reported count · automatic collection not yet available';
+ $('tcm-updated').textContent=current?'Last collection: '+current.toLocaleString('en-US',{timeZone:'America/Chicago',timeZoneName:'short'})+(offline?' · cached':!fresh?' · delayed':''):'Initial reported count · automatic collection not yet available';
  $('stats-note').textContent=(included.length<keys.length?'Partial total · unconnected or pending sources excluded. ':'')+'Platform-reported downloads, not unique players or verified installations. Manual counts may lag; corrections can lower totals.';
  last=d;try{localStorage.setItem('tcm-download-counter-v1',JSON.stringify(d));}catch{}
 }

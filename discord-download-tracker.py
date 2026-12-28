@@ -9,6 +9,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
+MIGRATION = {'timestamp': '2026-12-28T08:34:20Z', 'day': '2026-12-28', 'first': {'total': 151, 'included': ['github', 'itch', 'moddb'], 'counts': {'github': 110, 'itch': 0, 'moddb': 41, 'nexus': None}, 'complete': True, 'moddb_scope': 'project_total'}, 'legacy_github': {'2026-12-15': 17, '2026-12-16': 21, '2026-12-17': 30, '2026-12-18': 33, '2026-12-19': 44, '2026-12-20': 45, '2026-12-21': 59, '2026-12-22': 73, '2026-12-23': 82, '2026-12-24': 87, '2026-12-25': 98, '2026-12-26': 103, '2026-12-27': 110}, 'commit': 'd07c1042f4978d6cba0d78962b3abbeeb6d84a82'}
 KEYS = ('github', 'moddb', 'nexus')
 LABELS = ('GitHub', 'ModDB', 'Nexus Mods')
 GOALS = (25, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000)
@@ -68,11 +69,36 @@ def snapshot(d):
     fresh = timedelta(minutes=-5) <= age < timedelta(minutes=90)
     usable = fresh and all(platforms[k].get('status') != 'stale' for k in included)
     day = stamp.astimezone(ZoneInfo('America/Chicago')).date()
+    matching_migration = (d.get('moddb_collection', {}).get('scope') == 'project_total'
+                          and d.get('moddb_collection', {}).get('migrated_at') == MIGRATION.get('timestamp'))
+    current_day = datetime.now(ZoneInfo('America/Chicago')).date()
+    def same_platforms(b):
+        return (isinstance(b.get('included'), list)
+                and ('itch' not in b['included'] or b.get('counts', {}).get('itch') == 0)
+                and [k for k in b['included'] if k != 'itch'] == included)
     def growth(days):
-        baseline = d.get('history', {}).get(str(day - timedelta(days=days)), {})
-        if usable and baseline.get('complete') and isinstance(baseline.get('included'), list) and ('itch' not in baseline['included'] or baseline.get('counts', {}).get('itch') == 0) and [k for k in baseline['included'] if k != 'itch'] == included and valid(baseline.get('total')):
-            return f"{total - baseline['total']:+,}"
-        return '—'
+        target = str(day - timedelta(days=days))
+        baseline = d.get('history', {}).get(target, {})
+        first = MIGRATION.get('first') or {}
+        value = None
+        label = 'Today' if days == 1 else '7-day change'
+        if (same_platforms(baseline) and baseline.get('complete')
+                and baseline.get('moddb_scope') != 'legacy_installer_subset' and valid(baseline.get('total'))):
+            value = total - baseline['total']
+        elif (matching_migration and days == 1 and str(day) == MIGRATION.get('day')
+                and same_platforms(first) and valid(first.get('total'))):
+            value = total - first['total']
+            label += ' (since ModDB correction)'
+        elif matching_migration and 'github' in included and valid(MIGRATION.get('legacy_github', {}).get(target)):
+            value = platforms['github']['count'] - MIGRATION['legacy_github'][target]
+            label += ' (GitHub only)'
+        if day != current_day:
+            label = label.replace('Today', 'Daily change') + ' · ' + str(day)
+        elif not usable and value is not None:
+            label += ' · last reading'
+        if value is None:
+            return label, 'Awaiting comparable readings'
+        return label, f'{value:+,}'
     return platforms, included, total, stamp, usable, growth(1), growth(7)
 
 
@@ -91,8 +117,8 @@ def dashboard(snap, highwater):
                 status = 'Last known / delayed'
         fields.append({'name': label, 'value': f"{n:,} · {status}" if valid(n) else status, 'inline': True})
     fields.extend([
-        {'name': 'Today', 'value': daily, 'inline': True},
-        {'name': '7-day change', 'value': weekly, 'inline': True},
+        {'name': daily[0], 'value': daily[1], 'inline': True},
+        {'name': weekly[0], 'value': weekly[1], 'inline': True},
         {'name': f'Next milestone: {goal:,}', 'value': f"{'█' * filled}{'░' * (10-filled)}  {pct:.0f}%\n**{goal-total:,}** downloads remaining", 'inline': False},
     ])
     note = ('Partial total: non-reporting sources excluded. ' if len(included) < len(KEYS) else '')
