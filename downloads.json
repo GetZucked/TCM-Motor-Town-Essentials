@@ -1,16 +1,16 @@
 {
   "version": "v2.5.2",
-  "total": 151,
+  "total": 152,
   "included": [
     "github",
     "moddb"
   ],
-  "collected_at": "2026-12-28T10:26:47Z",
+  "collected_at": "2026-12-28T11:21:57Z",
   "platforms": {
     "github": {
       "count": 110,
       "status": "automatic",
-      "updated_at": "2026-12-28T10:26:47Z"
+      "updated_at": "2026-12-28T11:21:57Z"
     },
     "itch": {
       "count": 0,
@@ -18,9 +18,9 @@
       "updated_at": "2026-12-28T08:34:20Z"
     },
     "moddb": {
-      "count": 41,
+      "count": 42,
       "status": "automatic",
-      "updated_at": "2026-12-28T10:26:47Z"
+      "updated_at": "2026-12-28T11:21:57Z"
     },
     "nexus": {
       "count": null,
@@ -272,14 +272,14 @@
       "moddb_scope": "legacy_installer_subset"
     },
     "2026-12-28": {
-      "total": 151,
+      "total": 152,
       "included": [
         "github",
         "moddb"
       ],
       "counts": {
         "github": 110,
-        "moddb": 41,
+        "moddb": 42,
         "nexus": null
       },
       "complete": true,
