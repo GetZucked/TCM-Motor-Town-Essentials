@@ -5,12 +5,12 @@
     "github",
     "moddb"
   ],
-  "collected_at": "2026-12-29T20:47:52Z",
+  "collected_at": "2026-12-29T21:25:49Z",
   "platforms": {
     "github": {
       "count": 116,
       "status": "automatic",
-      "updated_at": "2026-12-29T20:47:52Z"
+      "updated_at": "2026-12-29T21:25:49Z"
     },
     "itch": {
       "count": 0,
@@ -20,7 +20,7 @@
     "moddb": {
       "count": 43,
       "status": "automatic",
-      "updated_at": "2026-12-29T20:47:52Z"
+      "updated_at": "2026-12-29T21:25:49Z"
     },
     "nexus": {
       "count": null,
