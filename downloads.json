@@ -1,16 +1,16 @@
 {
   "version": "v2.5.2",
-  "total": 174,
+  "total": 176,
   "included": [
     "github",
     "moddb"
   ],
-  "collected_at": "2026-12-30T23:57:38Z",
+  "collected_at": "2026-12-31T06:00:25Z",
   "platforms": {
     "github": {
-      "count": 128,
+      "count": 129,
       "status": "automatic",
-      "updated_at": "2026-12-30T23:57:38Z"
+      "updated_at": "2026-12-31T06:00:25Z"
     },
     "itch": {
       "count": 0,
@@ -18,9 +18,9 @@
       "updated_at": "2026-12-28T08:34:20Z"
     },
     "moddb": {
-      "count": 46,
+      "count": 47,
       "status": "automatic",
-      "updated_at": "2026-12-30T23:57:38Z"
+      "updated_at": "2026-12-31T06:00:25Z"
     },
     "nexus": {
       "count": null,
@@ -59,7 +59,7 @@
     },
     "953963224": {
       "name": "TCM_v2.5.2_Setup.exe",
-      "count": 24
+      "count": 25
     }
   },
   "history": {
@@ -308,6 +308,20 @@
       "counts": {
         "github": 128,
         "moddb": 46,
+        "nexus": null
+      },
+      "complete": true,
+      "moddb_scope": "project_total"
+    },
+    "2026-12-31": {
+      "total": 176,
+      "included": [
+        "github",
+        "moddb"
+      ],
+      "counts": {
+        "github": 129,
+        "moddb": 47,
         "nexus": null
       },
       "complete": true,
