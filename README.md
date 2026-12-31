@@ -24,6 +24,10 @@
 
 **100% Free · No advertisements · No subscriptions · No premium features**
 
+**[Support Development on Ko-fi](https://ko-fi.com/getzucked)**
+
+Always free. Community supported. Optional tips help support development and server hosting.
+
 </div>
 
 ---
