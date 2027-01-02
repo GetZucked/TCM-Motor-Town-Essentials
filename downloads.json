@@ -5,12 +5,12 @@
     "github",
     "moddb"
   ],
-  "collected_at": "2027-01-02T02:57:04Z",
+  "collected_at": "2027-01-02T10:10:03Z",
   "platforms": {
     "github": {
       "count": 141,
       "status": "automatic",
-      "updated_at": "2027-01-02T02:57:04Z"
+      "updated_at": "2027-01-02T10:10:03Z"
     },
     "itch": {
       "count": 0,
@@ -20,7 +20,7 @@
     "moddb": {
       "count": 48,
       "status": "automatic",
-      "updated_at": "2027-01-02T02:57:04Z"
+      "updated_at": "2027-01-02T10:10:03Z"
     },
     "nexus": {
       "count": null,
@@ -328,6 +328,20 @@
       "moddb_scope": "project_total"
     },
     "2027-01-01": {
+      "total": 189,
+      "included": [
+        "github",
+        "moddb"
+      ],
+      "counts": {
+        "github": 141,
+        "moddb": 48,
+        "nexus": null
+      },
+      "complete": true,
+      "moddb_scope": "project_total"
+    },
+    "2027-01-02": {
       "total": 189,
       "included": [
         "github",
